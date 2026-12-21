@@ -7,7 +7,7 @@
     "source": "tutorial/index.html#agent-steps",
     "facts": {
       "mobile_service_port": 51775,
-      "mobile_service_dir": "<YOUR_GA_DIR>/ga-admin-mobile-pwa/server",
+      "mobile_service_dir": "<YOUR_GA_DIR>/server",
       "start_script": "run_mobile_token.bat",
       "stop_script": "stop_mobile.bat",
       "token_file": "server/.mobile_token (first line = password)",
@@ -40,7 +40,7 @@
       "title": "设置手机口令",
       "platform": "windows",
       "actions": ["确保 server/.mobile_token 存在且第一行为随机口令（勿回显口令内容）"],
-      "commands": ["Test-Path \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\.mobile_token\""],
+      "commands": ["Test-Path \"<YOUR_GA_DIR>\\server\\.mobile_token\""],
       "expected": "返回 True 且文件第一行非空",
       "verify": "token file exists and non-empty first line"
     },
@@ -50,7 +50,7 @@
       "title": "启动 51775 移动服务",
       "platform": "windows",
       "actions": ["运行 server/run_mobile_token.bat（保持窗口）"],
-      "commands": ["Start-Process \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\run_mobile_token.bat\""],
+      "commands": ["Start-Process \"<YOUR_GA_DIR>\\server\\run_mobile_token.bat\""],
       "expected": "服务启动，日志写入 mobile_run.log",
       "verify": "port 51775 LISTENING"
     },

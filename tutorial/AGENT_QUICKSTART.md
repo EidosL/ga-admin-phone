@@ -7,7 +7,7 @@
 
 | 项 | 值 |
 |---|---|
-| 移动反代服务目录 | `<YOUR_GA_DIR>\ga-admin-mobile-pwa\server\`（Python `app.py`） |
+| 移动反代服务目录 | `<YOUR_GA_DIR>\server\`（Python `app.py`） |
 | 服务监听 | `127.0.0.1:51775`，上游 `127.0.0.1:51772`（ga-admin） |
 | 启动 | `server\run_mobile_token.bat`（读 `.mobile_token` 第一行为口令，日志 `mobile_run.log`） |
 | 停止 | `server\stop_mobile.bat`（精确杀 51775 端口进程） |
@@ -28,12 +28,12 @@
 
 ```powershell
 # 1. 口令：确保 server\.mobile_token 存在且第一行非空（Agent 勿回显口令内容）
-Test-Path "<YOUR_GA_DIR>\ga-admin-mobile-pwa\server\.mobile_token"
+Test-Path "<YOUR_GA_DIR>\server\.mobile_token"
 # 缺失时生成（24位随机）：
--join ((48..57)+(65..90)+(97..122) | Get-Random -Count 24 | ForEach-Object {[char]$_}) | Set-Content "<YOUR_GA_DIR>\ga-admin-mobile-pwa\server\.mobile_token"
+-join ((48..57)+(65..90)+(97..122) | Get-Random -Count 24 | ForEach-Object {[char]$_}) | Set-Content "<YOUR_GA_DIR>\server\.mobile_token"
 
 # 2. 启动服务（前台窗口保持；或双击 run_mobile_token.bat）
-Start-Process "<YOUR_GA_DIR>\ga-admin-mobile-pwa\server\run_mobile_token.bat"
+Start-Process "<YOUR_GA_DIR>\server\run_mobile_token.bat"
 
 # 3. 本机健康检查（三项必须全 true）
 curl http://127.0.0.1:51775/healthz

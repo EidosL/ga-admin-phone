@@ -57,7 +57,9 @@ PROXY_NAME = "ga-admin-mobile-pwa"
 DEFAULT_HOST = "0.0.0.0"
 DEFAULT_PORT = 51775
 DEFAULT_UPSTREAM = "http://127.0.0.1:51772"
-DEFAULT_RUNTIME_JSON = r"E:\AI_Project\ga-admin-v0.4.4-windows-amd64\runtime.local.json"
+# Set GA_RUNTIME_JSON to your ga-admin install's runtime.local.json to
+# auto-detect the upstream port; without it the DEFAULT_UPSTREAM is used.
+DEFAULT_RUNTIME_JSON = ""
 
 # web dir default: <project>/web  (app.py lives in <project>/server)
 _HERE = os.path.dirname(os.path.abspath(__file__))

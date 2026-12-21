@@ -19,7 +19,7 @@ rem  uvicorn instances can never be hit. If you start on a different port,
 rem  stop it with "stop_mobile.bat <port>".
 rem ===========================================================================
 
-rem Project root = parent of this script's folder (...\ga-admin-mobile-pwa).
+rem Project root = parent of this script's folder (the repo root).
 set "ROOT=%~dp0.."
 for %%I in ("%ROOT%") do set "ROOT=%%~fI"
 
