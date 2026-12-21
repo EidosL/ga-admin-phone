@@ -6,6 +6,8 @@
 - **Android APK**：Capacitor 9 远程壳，打开后是「我的电脑」服务器配置中心（在 App 内填服务器地址与口令），WebView 加载对应服务器的 PWA。
 
 > 本仓库只含代码与文档，不含任何真实 token、口令、域名或本机路径。
+>
+> **衍生项目声明**：本项目是上游项目 [GenericAgent-Admin](https://github.com/Fwind43/GenericAgent-Admin)（作者 Fwind43）的衍生 / 配套项目——它只提供手机端的反代服务、Web 前端与 Android 壳，上游 Web 服务（ga-admin）本身由上游项目提供。详见文末「致谢 / 上游项目」。
 
 ## 界面预览
 
@@ -140,6 +142,18 @@ theme_concepts.html       亮/暗 × 色板（parchment/sage/oatmeal/sandstone�
 - 不提交任何真实 token、口令、域名、局域网地址或本机路径；
 - 修改 `server/app.py` 后本地启动验证一次（`python server\app.py`）；
 - 截图或文档示例只用演示数据。
+
+## 致谢 / 上游项目
+
+本项目是**衍生 / 配套项目**，建立在上游项目之上：
+
+| 项目 | 作者 | 链接 | 备注 |
+|---|---|---|---|
+| [GenericAgent-Admin](https://github.com/Fwind43/GenericAgent-Admin) | Fwind43 | https://github.com/Fwind43/GenericAgent-Admin | 上游 ga-admin Web 服务本体；本项目在其上层做反代、手机前端与 APK 壳。核实于 2026-12-21：最新 tag `v0.4.11`，仓库未设置独立站点（homepage 为空），亦未附 LICENSE 文件。 |
+| [GenericAgent](https://github.com/Lsdefine/GenericAgent) | Lsdefine | https://github.com/Lsdefine/GenericAgent | 上游的上游：GA Agent 本体，GA Admin 是其管理界面。 |
+
+- 本仓库的代码（`server/`、`web/`、`android-app/`）为原创，未复制上游源码；上游的许可状态请以其仓库为准，本仓库的 MIT 许可（见 `LICENSE`）仅覆盖本仓库内容。
+- 上游更新时，本项目可能需要跟随其 API 变化调整反代 / 前端；遇到上游接口问题请先到上游仓库反馈。
 
 ## 教程
 
