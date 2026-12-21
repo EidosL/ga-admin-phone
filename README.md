@@ -1,77 +1,148 @@
-# GA Admin Phone
+# GA Admin Phone — 手机版 PWA + Android APK
 
-Phone access to a local **GA Admin** service: a PWA (Python reverse-proxy +
-web frontend) and a Capacitor 9 Android shell that loads the PWA.
+把本地 **ga-admin** Web 服务（默认 `http://127.0.0.1:51772`）反向代理到手机端：
 
-The desktop GA Admin app must already be running on the same machine
-(upstream, default `http://127.0.0.1:51772`); this project only fronts it
-for phone browsers / the Android app.
+- **PWA**：`server/app.py`（FastAPI + uvicorn）监听 `0.0.0.0:51775`，托管 `web/` 前端并转发上游 API / WebSocket / SSE。
+- **Android APK**：Capacitor 9 远程壳，打开后是「我的电脑」服务器配置中心（在 App 内填服务器地址与口令），WebView 加载对应服务器的 PWA。
 
-## Layout
+> 本仓库只含代码与文档，不含任何真实 token、口令、域名或本机路径。
 
+## 界面预览
+
+以下截图使用本地 Mock 数据（演示会话 / 演示模型），不含真实服务器信息。
+
+| 对话 | 登录 |
+|---|---|
+| ![对话页](docs/screenshots/chat.png) | ![登录](docs/screenshots/login.png) |
+
+| 更多 | 我的电脑（APK 壳） |
+|---|---|
+| ![更多页](docs/screenshots/more.png) | ![我的电脑](docs/screenshots/hub.png) |
+
+## 快速开始
+
+### 1. PWA（推荐）
+
+需要 Python 3.11+，并安装依赖（`server/app.py` 仅依赖以下 4 个包，仓库不附带 `requirements.txt`）：
+
+```bash
+pip install fastapi uvicorn httpx websockets
 ```
-server/        Python reverse proxy + PWA static host (listens on :51775)
-web/           PWA frontend served by server/app.py
-android-app/   Capacitor 9 shell (build_apk.bat produces the APK)
-tutorial/      Step-by-step setup tutorial (index.html) + agent quickstart
+
+克隆后在 `server/` 目录启动：
+
+```bat
+cd server
+start_mobile.bat            :: 默认 0.0.0.0:51775，无口令
+start_mobile.bat 51776      :: 换端口
+start_mobile.bat 51776 <口令> :: 端口 + 口令
 ```
 
-## Quick start (PWA)
+或直接运行：
 
-Requirements: Python 3.10+ on `PATH`.
+```bat
+python server\app.py
+```
 
-1. Start the desktop GA Admin app.
-2. Start the proxy with a token gate:
+可选环境变量（命令行参数优先于环境变量）：
 
-   ```bat
-   server\run_mobile_token.bat
-   ```
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `GA_MOBILE_HOST` | `0.0.0.0` | 监听地址 |
+| `GA_MOBILE_PORT` | `51775` | 监听端口 |
+| `GA_MOBILE_TOKEN` | 空 | 设置后开启口令鉴权（见下） |
+| `GA_UPSTREAM_URL` | `http://127.0.0.1:51772` | 上游 ga-admin 地址；**显式设置则关闭自动发现** |
+| `GA_RUNTIME_JSON` | （空） | 运行时发现文件路径；未设置时自动发现关闭，退回默认上游 |
+| `WEB_DIR` | `../web`（相对 `server/`） | 前端目录 |
+| `PYTHON_EXE` | `python` | `restart_mobile.bat` 使用的解释器 |
 
-   This generates `server\.mobile_token` (git-ignored, never committed) and
-   starts `server\app.py` listening on `0.0.0.0:51775`, proxying to the
-   upstream. Open `http://<PC-LAN-IP>:51775` on your phone and enter the
-   token shown in the console / stored in `.mobile_token`.
+**上游自动发现**：当未显式设置 `GA_UPSTREAM_URL` 时，服务会按文件 mtime 热重载 `GA_RUNTIME_JSON` 指向的 `runtime.local.json`，读取其中的 `url`（如 `http://127.0.0.1:<port>`）或 `port` 字段；文件缺失或无效时退回 `http://127.0.0.1:51772`。
 
-   To bind a custom port / token: `server\start_mobile.bat [port] [token]`.
-   To stop: `server\stop_mobile.bat [port]`.
+### 2. 口令鉴权
 
-3. (Optional) Point the proxy at your GA Admin install's runtime file so it
-   auto-detects the upstream port:
+设置 `GA_MOBILE_TOKEN`（或用 `start_mobile.bat <端口> <口令>`）后，除登录页、`/healthz`、`/manifest.webmanifest`、`/sw.js` 等豁免路径外，所有请求需带口令：
 
-   ```bat
-   set GA_RUNTIME_JSON=D:\path\to\ga-admin\runtime.local.json
-   server\run_mobile_token.bat
-   ```
+- 请求头 `X-Mobile-Token: <口令>`；
+- 或登录接口 `POST /api/mobile-auth/login` 换取 `ga_mobile_token` Cookie；
+- 或查询参数 `mobile_token`。
 
-   Without it, the default upstream `http://127.0.0.1:51772` is used.
+配套脚本：
 
-Full walkthrough: [`tutorial/index.html`](tutorial/index.html) — including
-Tailscale / Funnel access from outside the LAN. For agents, see
-[`tutorial/AGENT_QUICKSTART.md`](tutorial/AGENT_QUICKSTART.md).
+| 脚本 | 作用 |
+|---|---|
+| `server/start_mobile.bat` | 启动（支持端口/口令参数） |
+| `server/stop_mobile.bat [端口]` | 按监听端口精确杀掉该 PID |
+| `server/restart_mobile.bat` | 读取 `.mobile_token`（首行）后重启 |
+| `server/run_mobile_token.bat` | 读取 `.mobile_token` 后前台运行 |
 
-## Build the Android APK
+`.mobile_token` 不入库（已在 `.gitignore` 中）。
 
-Requirements: Node 20+, Android SDK (platform 35 + build-tools 35) and
-JDK 17+.
+### 3. Android APK
+
+前提：JDK 21 + Android SDK。`android-app/build_apk.bat` 按以下顺序解析工具链：
+
+1. 已设置的 `JAVA_HOME` / `ANDROID_HOME`；
+2. 脚本同级的便携工具链：`toolchain\jdk21\jdk-*`、`toolchain\android-sdk`。
 
 ```bat
 cd android-app
-npm install
 build_apk.bat
 ```
 
-`build_apk.bat` locates the SDK/JDK via `ANDROID_HOME` / `ANDROID_SDK_ROOT`
-/ `JAVA_HOME`, or via a sibling `toolchain/` folder next to the repo root
-(`toolchain\android-sdk`, `toolchain\jdk-17`). The APK is written to
-`android-app\apk\ga-admin-phone-debug.apk`. The app loads the PWA from the
-URL configured in `android-app\capacitor.config.json` (default
-`http://127.0.0.1:51775/` — change it to your PC's LAN / Tailscale address
-before building for a real phone).
+构建日志写入 `build.log`，成功后生成 `build.done`；产物为标准 Gradle Debug APK：`android\app\build\outputs\apk\debug\app-debug.apk`。
 
-## Security
+App 首次打开是服务器配置中心：填入服务器地址（如 `http://<你的电脑局域网 IP>:51775`）与口令后保存，App 会探测服务器并加载其 PWA。
 
-Runtime secrets (`.mobile_token`, `*.token`, `.env*`, logs) are excluded
-from this repository by `.gitignore`. Always run the proxy with a token
-when it is reachable beyond loopback. See `server\run_mobile_token.bat`.
+## 目录结构
 
-License: MIT (see `LICENSE`).
+```
+README.md                 本文件
+.gitignore
+LICENSE
+server/                   反向代理 / PWA 宿主（FastAPI）
+  app.py                  代理、鉴权、静态托管、SSE/WebSocket 转发
+  start_mobile.bat / stop_mobile.bat / restart_mobile.bat / run_mobile_token.bat
+web/                      PWA 前端（原生 JS，无构建步骤）
+  index.html              入口（#/chat、#/overview、#/ops、#/files、#/more）
+  src/                    core/（api、theme、路由）+ views/（聊天/总览/运维/文件/更多）
+  manifest.webmanifest    PWA 清单；sw.js 为 Service Worker
+  icons/                  PWA 图标
+android-app/              Capacitor 9 远程壳
+  capacitor.config.json   appId: com.gaagent.gadmin，webDir: shell
+  shell/index.html        「我的电脑」服务器配置中心（localStorage 保存配置）
+  android/                Gradle 工程（MainActivity：探测、Cookie 注入、WebView）
+  build_apk.bat           Debug APK 构建脚本
+tutorial/                 安装配置教程（脱敏）
+  index.html              人类阅读版；AGENT_QUICKSTART.md 为命令优先版
+  tutorial.json           结构化步骤（与前两者同构）
+theme_concepts.html       亮/暗 × 色板（parchment/sage/oatmeal/sandstone）概念对比页
+```
+
+## 功能一览
+
+- **聊天**：与上游 Agent 对话，SSE 流式输出；**总览**：状态与指标；**运维**：服务控制；**文件**：文件浏览；**更多**：设置入口。
+- **主题**：亮/暗双轴 × 四种低饱和色板（parchment / sage / oatmeal / sandstone），前端本地持久化。
+- **安全**：口令鉴权（Header / Cookie / 查询参数，constant-time 比较）、仅允许转发到本地上游、受信任代理校验。
+
+## 常见问题
+
+- **端口被占用**：换端口启动，例如 `start_mobile.bat 51776`，或先用 `stop_mobile.bat [端口]` 停掉旧进程。
+- **手机打不开 / 连接超时**：确认手机与电脑在同一局域网、电脑防火墙放行监听端口，并使用电脑的局域网 IP（不要用 `127.0.0.1`）。
+- **页面提示需要访问令牌**：服务端设置了 `GA_MOBILE_TOKEN` 时，首次访问会弹出登录框；输入口令后以 Cookie + 本地存储保存。忘记口令时，用 `server/run_mobile_token.bat` 读取 `.mobile_token` 首行。
+- **上游数据不更新**：未设置 `GA_UPSTREAM_URL` 时服务依赖 `runtime.local.json` 自动发现；确认该文件存在且 `url`/`port` 正确，或显式设置 `GA_UPSTREAM_URL`（显式设置会关闭自动发现）。
+- **APK 构建失败**：检查 JDK 21 与 `ANDROID_HOME`（或 `android-app/toolchain/` 便携工具链）是否就绪；构建日志见 `build.log`。
+- **改了前端不生效**：前端无构建步骤，刷新浏览器即可；APK 壳加载的是远程 PWA，重新构建 APK 只在壳代码变化时才需要。
+
+## 贡献
+
+欢迎提 Issue 与 Pull Request。提交前请确保：
+
+- 不提交任何真实 token、口令、域名、局域网地址或本机路径；
+- 修改 `server/app.py` 后本地启动验证一次（`python server\app.py`）；
+- 截图或文档示例只用演示数据。
+
+## 教程
+
+- 人类版：`tutorial/index.html`
+- Agent 命令优先版：`tutorial/AGENT_QUICKSTART.md`
+- 结构化步骤：`tutorial/tutorial.json`
