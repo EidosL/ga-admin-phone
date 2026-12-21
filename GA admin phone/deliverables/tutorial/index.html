@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>GA Admin 手机版 · 安装配置教程</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e14; --card: #121722; --card2: #0e131d; --line: #2a3242;
+    --fg: #e6eaf2; --mut: #8b95a7; --dim: #6f7a8f;
+    --acc: #4c8dff; --acc2: #3a78e0; --ok: #34d399; --warn: #fbbf24; --err: #ff7a7a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7; font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 80px; }
+  header.hero { padding: 28px 0 8px; }
+  header.hero h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: .5px; }
+  header.hero p.sub { color: var(--mut); margin: 0 0 14px; font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--mut);
+  }
+  .badge.acc { border-color: var(--acc); color: var(--acc); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
+  nav.toc a {
+    font-size: 13px; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--line); background: var(--card);
+    padding: 5px 12px; border-radius: 999px;
+  }
+  nav.toc a:hover { border-color: var(--acc); color: var(--acc); }
+  section.card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 20px; margin: 18px 0;
+  }
+  section.card > h2 { display: flex; align-items: center; gap: 12px; font-size: 19px; margin: 0 0 14px; }
+  .stepnum {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--acc); color: #fff; font-size: 15px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; color: var(--fg); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  a { color: var(--acc); }
+  code.inline {
+    background: var(--card2); border: 1px solid var(--line); border-radius: 6px;
+    padding: 1px 6px; font-size: 13px;
+    font-family: Consolas, "Courier New", monospace; word-break: break-all;
+  }
+  .codeblock { position: relative; margin: 12px 0; }
+  .codeblock pre {
+    background: var(--card2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 44px 12px 14px; margin: 0; overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .copybtn {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--card); color: var(--mut); border: 1px solid var(--line);
+    border-radius: 8px; font-size: 12px; padding: 3px 10px; cursor: pointer;
+  }
+  .copybtn:hover { color: var(--acc); border-color: var(--acc); }
+  .copybtn.done { color: var(--ok); border-color: var(--ok); }
+  .note, .warnbox, .okbox {
+    border-radius: 10px; padding: 10px 14px; margin: 12px 0; font-size: 14px;
+    border: 1px solid var(--line); background: var(--card2);
+  }
+  .note { border-left: 4px solid var(--acc); }
+  .warnbox { border-left: 4px solid var(--warn); }
+  .okbox { border-left: 4px solid var(--ok); }
+  table.tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  table.tbl th, table.tbl td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.tbl th { background: var(--card2); color: var(--mut); font-weight: 600; }
+  details.faq { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; background: var(--card2); }
+  details.faq summary { cursor: pointer; padding: 12px 14px; font-weight: 600; list-style: none; }
+  details.faq summary::before { content: "▸ "; color: var(--acc); }
+  details.faq[open] summary::before { content: "▾ "; }
+  details.faq .body { padding: 0 14px 12px; color: var(--mut); font-size: 14px; }
+  details.faq .body b { color: var(--fg); }
+  .figure { margin: 16px 0; text-align: center; }
+  .figure svg { max-width: 100%; height: auto; }
+  .figure figcaption { color: var(--dim); font-size: 12.5px; margin-top: 6px; }
+  ul.checklist { list-style: none; padding-left: 4px; }
+  ul.checklist li { display: flex; gap: 10px; align-items: flex-start; margin: 9px 0; }
+  ul.checklist input[type=checkbox] { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 4px; accent-color: var(--acc); }
+  ul.checklist li.checked label { color: var(--dim); text-decoration: line-through; }
+  footer { color: var(--dim); font-size: 12.5px; margin-top: 30px; text-align: center; }
+  @media (max-width: 520px) {
+    body { font-size: 14.5px; }
+    section.card { padding: 18px 14px; }
+    header.hero h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>GA Admin 手机版 · 安装配置教程</h1>
+  <p class="sub">在电脑上启动 GA Admin 移动服务，通过公网 HTTPS 通道（Tailscale Funnel / ZeroNews 托管穿透 / 自建 FRP+VPS+Caddy 三选一）发布到公网，然后在 Android 手机上安装 GA Admin APP 并添加电脑配置，随时随地管理你的 GA Admin。</p>
+  <div class="badges">
+    <span class="badge acc">Android 8.0+（minSdk 26）</span>
+    <span class="badge">服务端口 51775</span>
+    <span class="badge">三种公网方案 · HTTPS</span>
+    <span class="badge">口令访问门禁</span>
+    <span class="badge">更新日期 2026-12-19</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1 总览</a>
+  <a href="#s2">2 准备清单</a>
+  <a href="#s3">3 电脑：启动服务</a>
+  <a href="#s4">4 电脑：公网接入（3方案）</a>
+  <a href="#s5">5 手机：安装 APK</a>
+  <a href="#s6">6 APP：添加电脑配置</a>
+  <a href="#s7">7 验证清单</a>
+  <a href="#s8">8 FAQ 排查</a>
+  <a href="#s9">9 自动化 Agent</a>
+</nav>
+
+<!-- ============ 1. 总览 ============ -->
+<section class="card" id="s1">
+  <h2><span class="stepnum">1</span>这套方案是什么？</h2>
+  <p>GA Admin 本身跑在 Windows 电脑上（本机端口 <code class="inline">127.0.0.1:51772</code>）。本教程用项目自带的<strong>移动端反代服务</strong>（监听 <code class="inline">51775</code>，带口令门禁）把它包装成适合手机访问的 PWA，再通过 <strong>Tailscale Funnel</strong> 免费映射到公网 HTTPS 地址——不需要公网 IP、不需要路由器端口映射，手机在任何网络下都能访问。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="架构图：手机APP经Tailscale Funnel访问电脑上的GA Admin服务">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#4c8dff"/>
+        </marker>
+        <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#34d399"/>
+        </marker>
+      </defs>
+      <rect x="20" y="60" width="150" height="220" rx="18" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <rect x="32" y="82" width="126" height="160" rx="6" fill="#0e131d" stroke="#2a3242"/>
+      <text x="95" y="52" text-anchor="middle" fill="#e6eaf2" font-size="15" font-weight="bold">Android 手机</text>
+      <text x="95" y="120" text-anchor="middle" fill="#4c8dff" font-size="13" font-weight="bold">GA Admin APP</text>
+      <text x="95" y="142" text-anchor="middle" fill="#8b95a7" font-size="11">电脑 profile 列表</text>
+      <text x="95" y="160" text-anchor="middle" fill="#8b95a7" font-size="11">在线状态 · 快速切换</text>
+      <text x="95" y="182" text-anchor="middle" fill="#8b95a7" font-size="11">口令自动登录</text>
+      <circle cx="95" cy="258" r="8" fill="none" stroke="#2a3242" stroke-width="2"/>
+      <path d="M300 96 q14 -26 44 -20 q10 -22 38 -16 q26 -8 36 14 q28 -2 30 24 q16 10 4 26 q8 20 -16 24 l-140 0 q-24 -4 -16 -24 q-12 -16 4 -26 z" fill="#0e131d" stroke="#2a3242" stroke-width="2"/>
+      <text x="370" y="130" text-anchor="middle" fill="#e6eaf2" font-size="13" font-weight="bold">Tailscale Funnel</text>
+      <text x="370" y="150" text-anchor="middle" fill="#8b95a7" font-size="11">公网边缘 · HTTPS 证书</text>
+      <text x="370" y="186" text-anchor="middle" fill="#6f7a8f" font-size="11">（WireGuard 加密回传电脑）</text>
+      <rect x="520" y="46" width="220" height="252" rx="12" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <text x="630" y="36" text-anchor="middle" fill="#e6eaf2" font-size="15" font-weight="bold">Windows 电脑</text>
+      <rect x="540" y="66" width="180" height="42" rx="8" fill="#0e131d" stroke="#2a3242"/>
+      <text x="630" y="83" text-anchor="middle" fill="#e6eaf2" font-size="12">tailscaled（Tailscale）</text>
+      <text x="630" y="99" text-anchor="middle" fill="#6f7a8f" font-size="10.5">tailscale funnel --bg 51775</text>
+      <rect x="540" y="128" width="180" height="52" rx="8" fill="#0e131d" stroke="#4c8dff" stroke-dasharray="4 3"/>
+      <text x="630" y="148" text-anchor="middle" fill="#4c8dff" font-size="12" font-weight="bold">移动反代服务 :51775</text>
+      <text x="630" y="166" text-anchor="middle" fill="#8b95a7" font-size="10.5">GA_MOBILE_TOKEN 口令门禁</text>
+      <rect x="540" y="200" width="180" height="42" rx="8" fill="#0e131d" stroke="#2a3242"/>
+      <text x="630" y="217" text-anchor="middle" fill="#e6eaf2" font-size="12">ga-admin 上游 :51772</text>
+      <text x="630" y="233" text-anchor="middle" fill="#6f7a8f" font-size="10.5">127.0.0.1 本机回环</text>
+      <line x1="630" y1="108" x2="630" y2="128" stroke="#34d399" stroke-width="2" marker-end="url(#arrg)"/>
+      <line x1="630" y1="180" x2="630" y2="200" stroke="#34d399" stroke-width="2" marker-end="url(#arrg)"/>
+      <line x1="170" y1="150" x2="292" y2="140" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="231" y="128" text-anchor="middle" fill="#4c8dff" font-size="11.5">HTTPS</text>
+      <line x1="448" y1="140" x2="536" y2="90" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="492" y="102" text-anchor="middle" fill="#4c8dff" font-size="11.5">加密隧道</text>
+      <text x="380" y="308" text-anchor="middle" fill="#6f7a8f" font-size="11.5">手机无需安装 Tailscale 客户端，浏览器/APP 直接走公网 HTTPS；电脑端 Funnel 只回环代理到 127.0.0.1:51775</text>
+    </svg>
+    <figcaption>图 1 · 整体架构：手机 APP → Tailscale Funnel 公网边缘 → 电脑本机反代（口令门禁）→ ga-admin 上游</figcaption>
+  </figure>
+
+  <div class="note"><b>为什么这样设计？</b>Funnel 由电脑端的 Tailscale 服务主动外联发布，手机侧零配置；<code class="inline">51775</code> 反代带口令门禁（<code class="inline">GA_MOBILE_TOKEN</code>），即使公网地址被扫描也进不去。实测对比见本项目根目录的 <code class="inline">cf_tunnel_vs_zerotier_report.md</code>（Cloudflare Tunnel 延迟更低；Tailscale Funnel 零额外账号、本机已跑通）。</div>
+</section>
+
+<!-- ============ 2. 准备清单 ============ -->
+<section class="card" id="s2">
+  <h2><span class="stepnum">2</span>准备清单</h2>
+  <p>开始之前，请确认以下事项（可勾选，进度保存在本机浏览器）：</p>
+  <ul class="checklist" id="prep-list">
+    <li><input type="checkbox" id="p1"><label for="p1">一台 <b>Windows 电脑</b>，已安装并正常运行 GA Admin（本机监听 <code class="inline">127.0.0.1:51772</code>）</label></li>
+    <li><input type="checkbox" id="p2"><label for="p2">项目文件 <code class="inline">ga-admin-mobile-pwa</code> 目录（内含 <code class="inline">server\</code> 反代脚本与 <code class="inline">app.py</code>）</label></li>
+    <li><input type="checkbox" id="p3"><label for="p3">手机安装包 <code class="inline">GA-Admin-debug.apk</code>（树状「我的电脑」版，体积以实际交付为准）</label></li>
+    <li><input type="checkbox" id="p4"><label for="p4">一个免费的 <b>Tailscale 账号</b>（Personal 计划，最多 100 台设备）</label></li>
+    <li><input type="checkbox" id="p5"><label for="p5">电脑已安装 <b>Tailscale for Windows</b> 客户端并能登录（<a href="https://tailscale.com/download/windows" target="_blank" rel="noopener">下载地址</a>）</label></li>
+    <li><input type="checkbox" id="p6"><label for="p6">一台 <b>Android 8.0 及以上</b>的手机（APP minSdk 26）</label></li>
+    <li><input type="checkbox" id="p7"><label for="p7">电脑可上网（Funnel 需与 Tailscale 边缘通信）；手机用流量或 WiFi 均可</label></li>
+  </ul>
+  <div class="warnbox"><b>安全提醒：</b>Funnel 会把服务发布到公网。请务必保留口令门禁（不要清空 <code class="inline">.mobile_token</code>），口令文件只保存在电脑本地，不要发到群聊或网盘公开链接。</div>
+</section><!-- ============ 3. 电脑端启动服务 ============ -->
+<section class="card" id="s3">
+  <h2><span class="stepnum">3</span>电脑端：启动 51775 移动服务</h2>
+  <p>移动端反代服务位于 <code class="inline">ga-admin-mobile-pwa\server\</code>，用 Python 运行 <code class="inline">app.py</code>，监听 <code class="inline">51775</code> 并把请求转发到上游 <code class="inline">127.0.0.1:51772</code>。前提：ga-admin 主程序已在电脑上运行。</p>
+
+  <h3>3.1 设置（或查看）手机口令</h3>
+  <p>口令门禁由 <code class="inline">server\.mobile_token</code> 文件控制：服务启动时读取该文件<b>第一行</b>作为访问口令。若文件不存在，新建一个文本文件写入一行随机口令即可。在 PowerShell 中生成并写入：</p>
+  <div class="codeblock"><pre>cd "你的路径\ga-admin-mobile-pwa\server"
+-if ((48..57)+(65..90)+(97..122) | Get-Random -Count 24 | ForEach-Object {[char]$_}) | Set-Content .mobile_token
+Get-Content .mobile_token   # 查看/核对口令</pre><button class="copybtn" data-copy>复制</button></div>
+  <div class="note"><b>说明：</b>也可以手工编辑 <code class="inline">.mobile_token</code>，写任意一行足够长的随机字符。该文件就是 APP 里要填的「手机口令」，请妥善保存。</div>
+
+  <h3>3.2 启动服务（推荐：令牌模式脚本）</h3>
+  <p>双击运行 <code class="inline">server\run_mobile_token.bat</code>。它会读取 <code class="inline">.mobile_token</code> 第一行作为口令环境变量，然后前台启动服务，日志写入同目录 <code class="inline">mobile_run.log</code>。保持该窗口开着（关闭即停止服务）。</p>
+  <div class="codeblock"><pre># 或者在命令行启动（等价效果）：
+"你的路径\ga-admin-mobile-pwa\server\run_mobile_token.bat"</pre><button class="copybtn" data-copy>复制</button></div>
+  <p>备选方式：项目根目录的 <code class="inline">start-pwa.bat [端口] [口令]</code>（默认端口 51775，口令可直接作第二个参数传入，同样前台运行）。</p>
+
+  <h3>3.3 验证服务健康</h3>
+  <p>浏览器打开 <code class="inline">http://127.0.0.1:51775/healthz</code>，或命令行执行：</p>
+  <div class="codeblock"><pre>curl http://127.0.0.1:51775/healthz</pre><button class="copybtn" data-copy>复制</button></div>
+  <p>期望返回（2026-12-17 本机实测）：</p>
+  <div class="codeblock"><pre>{"ok":true,"proxy":"ga-admin-mobile-pwa","version":"1.0.0","build":"r25b","auth_enabled":true,"security_warning":false,"security_message":"","upstream_ok":true}</pre><button class="copybtn" data-copy>复制</button></div>
+  <ul>
+    <li><code class="inline">"ok":true</code> —— 反代服务正常；</li>
+    <li><code class="inline">"auth_enabled":true</code> —— 口令门禁已生效（若为 false 说明没读到 <code class="inline">.mobile_token</code>，回到 3.1）；</li>
+    <li><code class="inline">"upstream_ok":true</code> —— 上游 ga-admin（51772）可达；若为 false，请先启动 ga-admin 主程序。</li>
+  </ul>
+  <div class="note"><b>build 字段：</b>版本号随迭代变化（本机实测为 <code class="inline">r25b</code>），只要 <code class="inline">ok/auth_enabled/upstream_ok</code> 三项正确即可，不必纠结 build 值。</div>
+
+  <h3>3.4 停止服务</h3>
+  <div class="codeblock"><pre>"你的路径\ga-admin-mobile-pwa\server\stop_mobile.bat"   # 精确结束占用 51775 端口的进程</pre><button class="copybtn" data-copy>复制</button></div>
+  <p>修改口令后需要重启服务才生效：先 <code class="inline">stop_mobile.bat</code>，改 <code class="inline">.mobile_token</code>，再 <code class="inline">run_mobile_token.bat</code>。</p>
+</section>
+
+<!-- ============ 4. 电脑端 Tailscale Funnel ============ -->
+<section class="card" id="s4">
+  <h2><span class="stepnum">4</span>电脑端：公网 HTTPS 接入（三选一）</h2>
+  <p>把本机 <code class="inline">127.0.0.1:51775</code> 暴露为公网 <code class="inline">https://</code> 地址，供手机 APP / 浏览器直接访问。以下三种方案均不需要手机安装额外隧道 App：</p>
+  <table class="tbl">
+    <thead>
+      <tr><th>方案</th><th>架构性质</th><th>公网地址示例</th><th>成本 / 配额要点</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>方案 A · Tailscale Funnel</b></td><td>Tailscale 官方边缘代理</td><td><code class="inline">https://your-device.your-tailnet.ts.net</code></td><td>Personal 免费；配置最简</td></tr>
+      <tr><td><b>方案 B · ZeroNews（托管穿透）</b></td><td><b>官方托管边缘节点</b>（非自建云端服务器）+ 本机 local 客户端</td><td><code class="inline">https://your-tunnel.zeronews.cc</code></td><td>免费档：1 隧道 / 1 客户端 / 1 域名 / 1Mbps / 1GB 月流量 / 并发 5；Pro 约 ¥22/月</td></tr>
+      <tr><td><b>方案 C · 自建云端服务器（FRP + VPS + Caddy）</b></td><td><b>独立自建公网中转</b>（数据不经第三方托管穿透）</td><td><code class="inline">https://ga.example.com</code></td><td>轻量 VPS 约 ¥60–200/年 + 自有域名；国内 80/443 需 ICP 备案或选港/新节点</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.1 方案 A：Tailscale Funnel（前置条件，只需做一次）</h3>
+  <ol>
+    <li>安装并登录 <a href="https://tailscale.com/download/windows" target="_blank" rel="noopener">Tailscale for Windows</a>（用你的 Tailscale 账号）。</li>
+    <li>在 Tailscale 管理后台（<a href="https://login.tailscale.com/admin/dns" target="_blank" rel="noopener">Admin Console → DNS</a>）开启 <b>MagicDNS</b> 与 <b>HTTPS Certificates</b>。Funnel 的公网 HTTPS 地址依赖 HTTPS 证书签发（本机已于 2026-12-17 前开启并验证可用）。</li>
+  </ol>
+
+  <figure class="figure">
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funnel 数据路径图">
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#4c8dff"/>
+        </marker>
+      </defs>
+      <rect x="10" y="60" width="130" height="80" rx="10" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <text x="75" y="92" text-anchor="middle" fill="#e6eaf2" font-size="13" font-weight="bold">手机</text>
+      <text x="75" y="112" text-anchor="middle" fill="#8b95a7" font-size="10.5">APP / 浏览器</text>
+      <rect x="180" y="60" width="150" height="80" rx="10" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <text x="255" y="86" text-anchor="middle" fill="#e6eaf2" font-size="12.5" font-weight="bold">Tailscale 边缘</text>
+      <text x="255" y="104" text-anchor="middle" fill="#8b95a7" font-size="10.5">*.ts.net · HTTPS</text>
+      <text x="255" y="122" text-anchor="middle" fill="#6f7a8f" font-size="10">公网可达</text>
+      <rect x="370" y="60" width="150" height="80" rx="10" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <text x="445" y="86" text-anchor="middle" fill="#e6eaf2" font-size="12.5" font-weight="bold">电脑 tailscaled</text>
+      <text x="445" y="104" text-anchor="middle" fill="#8b95a7" font-size="10.5">WireGuard 入站</text>
+      <text x="445" y="122" text-anchor="middle" fill="#6f7a8f" font-size="10">电脑主动外联建立</text>
+      <rect x="560" y="60" width="190" height="80" rx="10" fill="#121722" stroke="#4c8dff" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="655" y="86" text-anchor="middle" fill="#4c8dff" font-size="12.5" font-weight="bold">127.0.0.1:51775</text>
+      <text x="655" y="104" text-anchor="middle" fill="#8b95a7" font-size="10.5">移动反代（口令门禁）</text>
+      <text x="655" y="122" text-anchor="middle" fill="#6f7a8f" font-size="10">→ ga-admin :51772</text>
+      <line x1="140" y1="100" x2="176" y2="100" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#arr2)"/>
+      <line x1="330" y1="100" x2="366" y2="100" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#arr2)"/>
+      <line x1="520" y1="100" x2="556" y2="100" stroke="#4c8dff" stroke-width="2.5" marker-end="url(#arr2)"/>
+      <text x="158" y="50" text-anchor="middle" fill="#6f7a8f" font-size="10.5">① 公网 HTTPS</text>
+      <text x="348" y="50" text-anchor="middle" fill="#6f7a8f" font-size="10.5">② 加密隧道</text>
+      <text x="538" y="50" text-anchor="middle" fill="#6f7a8f" font-size="10.5">③ 本机回环</text>
+      <text x="380" y="178" text-anchor="middle" fill="#6f7a8f" font-size="11">Funnel 地址形如 https://your-device.your-tailnet.ts.net</text>
+    </svg>
+    <figcaption>图 2 · Funnel 数据路径：手机走公网 HTTPS 到 Tailscale 边缘，经电脑主动建立的加密隧道回环代理到 127.0.0.1:51775</figcaption>
+  </figure>
+
+  <h3>4.1.2 开启 Funnel（一条命令）</h3>
+  <p>打开 PowerShell（普通权限即可），执行：</p>
+  <div class="codeblock"><pre>tailscale funnel --bg 51775</pre><button class="copybtn" data-copy>复制</button></div>
+  <ul>
+    <li><code class="inline">--bg</code> 表示后台运行；<code class="inline">51775</code> 是第 3 步启动的移动服务端口。</li>
+    <li>若提示找不到 <code class="inline">tailscale</code> 命令，用完整路径：<code class="inline">"C:\Program Files\Tailscale\tailscale.exe" funnel --bg 51775</code>（本机实测 CLI 版本 1.106.4，安装目录为 Program Files\Tailscale）。</li>
+    <li>命令成功后会输出你的公网地址，形如 <code class="inline">https://&lt;机器名&gt;.&lt;tailnet&gt;.ts.net</code>（例：<code class="inline">https://your-device.your-tailnet.ts.net</code>）。</li>
+  </ul>
+
+  <h3>4.1.3 查看 / 管理 Funnel</h3>
+  <div class="codeblock"><pre>tailscale funnel status    # 查看当前映射（应显示 / proxy http://127.0.0.1:51775）
+tailscale funnel reset     # 取消 Funnel 映射
+tailscale status           # 查看 Tailscale 登录状态、机器名与 100.x 内网 IP</pre><button class="copybtn" data-copy>复制</button></div>
+
+  <h3>4.2 方案 B：ZeroNews（托管穿透 + 本机 local 客户端与守护）</h3>
+  <div class="note"><b>架构说明：</b>ZeroNews 使用的是<b>官方托管边缘节点</b>（<b>并非自建云端服务器</b>），本机只运行 <code class="inline">zeronews.exe</code> local 客户端。免费档限制：1 条隧道、1 台认证客户端、1 个域名（子域与自有共享）、1Mbps 带宽、月流量 1GB、单隧道最高并发 5、访问日志保留 3 天；长期或正式启用可能需要个人实名认证。</div>
+  <ol>
+    <li>下载官方 Windows 客户端（<code class="inline">zeronews.exe</code>）到 <code class="inline">%USERPROFILE%\zeronews\</code>（如使用官方安装器 <code class="inline">zeronews-install.exe</code>，右键以管理员身份运行可自动注册 Windows 服务）。</li>
+    <li>在 PowerShell 执行浏览器授权登录（无需抄写 AuthToken；无 TTY 环境需在伪终端中运行）：
+      <div class="codeblock"><pre>"%USERPROFILE%\zeronews\zeronews.exe" login</pre><button class="copybtn" data-copy>复制</button></div>
+      授权成功后记录分配的客户端标识 <code class="inline">&lt;YOUR_CLIENT_ID&gt;</code>。
+    </li>
+    <li>创建 HTTPS 隧道映射本机 <code class="inline">127.0.0.1:51775</code>：
+      <div class="codeblock"><pre>"%USERPROFILE%\zeronews\zeronews.exe" add https --local_ip=127.0.0.1 --port=51775 --json</pre><button class="copybtn" data-copy>复制</button></div>
+      记下输出的公网域名，形如 <code class="inline">https://your-tunnel.zeronews.cc</code>。
+    </li>
+    <li>启动客户端并验证状态（本机管理端口为 <code class="inline">127.0.0.1:37271</code>）：
+      <div class="codeblock"><pre>"%USERPROFILE%\zeronews\zeronews.exe" start --workdir "%USERPROFILE%\zeronews"
+"%USERPROFILE%\zeronews\zeronews.exe" status --json</pre><button class="copybtn" data-copy>复制</button></div>
+      期望输出包含 <code class="inline">login:true</code>、<code class="inline">connected:true</code>、<code class="inline">endpoint_count:1</code>。
+    </li>
+    <li><b>无管理员权限下的开机自启/守护（计划任务 <code class="inline">\ZeroNewsClient</code>）：</b>
+      在 <code class="inline">%USERPROFILE%\zeronews\zn_guard.ps1</code> 创建端口探测守护脚本：
+      <div class="codeblock"><pre>$listening = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort 37271 -State Listen -ErrorAction SilentlyContinue
+if ($listening) { exit 0 }
+&amp; "$env:USERPROFILE\zeronews\zeronews.exe" start --workdir "$env:USERPROFILE\zeronews"</pre><button class="copybtn" data-copy>复制</button></div>
+      然后以当前用户注册计划任务 <code class="inline">\ZeroNewsClient</code>（<code class="inline">InteractiveToken</code>、<code class="inline">LeastPrivilege</code>，无需管理员/密码）：触发器设为登录触发（<code class="inline">LogonTrigger</code>）+ 每 5 分钟重复（<code class="inline">PT5M</code>，无限），动作执行 <code class="inline">powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "%USERPROFILE%\zeronews\zn_guard.ps1"</code>，设置 <code class="inline">MultipleInstancesPolicy=IgnoreNew</code>。注册命令示例：
+      <div class="codeblock"><pre>schtasks /create /tn ZeroNewsClient /xml "%USERPROFILE%\zeronews\ZeroNewsClient.xml" /f</pre><button class="copybtn" data-copy>复制</button></div>
+    </li>
+  </ol>
+  <div class="note"><b>守护边界说明：</b>① <code class="inline">InteractiveToken</code> 需用户登录桌面会话后才触发，不是开机即跑的 Windows 服务；如需开机即跑，仍须管理员执行 <code class="inline">zeronews service install</code>。② 守护脚本仅在 <code class="inline">127.0.0.1:37271</code> 未监听时重新拉起；若进程仍在但云端连接假死（端口仍在听），可执行 <code class="inline">zeronews reload</code> 或手动结束进程后等待 ≤5 分钟自动恢复。</div>
+
+  <h3>4.3 方案 C：自建云端服务器（FRP + 轻量 VPS + Caddy 自动 HTTPS）</h3>
+  <div class="note"><b>架构说明：</b>这是<b>独立自建公网中转方案</b>，数据不经过第三方托管穿透。轻量 VPS 新客促销约 ¥60–200/年（带宽通常 3–6Mbps，以实际价格为准）。国内 VPS 上以自有域名提供 80/443 web 服务原则上需要 ICP 备案；若域名未备案，可选香港/新加坡区域 VPS（免备案、延迟略高）。</div>
+  <p>数据路径：<code class="inline">手机 APP/浏览器</code> → HTTPS <code class="inline">ga.example.com</code>（Caddy 自动 TLS） → VPS <code class="inline">frps (127.0.0.1:8080)</code> ← 加密隧道 ← 本机 <code class="inline">frpc</code> → <code class="inline">127.0.0.1:51775</code>。</p>
+  <ol>
+    <li><b>DNS 与防火墙：</b>将 <code class="inline">ga.example.com</code> 的 A 记录指向 <code class="inline">&lt;VPS_PUBLIC_IP&gt;</code>；VPS 防火墙放行 <code class="inline">443/tcp</code>（HTTPS）、<code class="inline">80/tcp</code>（证书签发与跳转）、<code class="inline">7000/tcp</code>（frps 控制端口）。<code class="inline">vhostHTTPPort</code> 仅绑 <code class="inline">127.0.0.1</code>。</li>
+    <li><b>VPS 端 <code class="inline">frps.toml</code> 与 <code class="inline">Caddyfile</code>（用 systemd 保活）：</b>
+      <div class="codeblock"><pre># frps.toml
+bindPort = 7000
+vhostHTTPPort = 8080
+vhostHTTPAddr = "127.0.0.1"
+auth.method = "token"
+auth.token = "[REDACTED]"
+
+# Caddyfile（自动申请并续期 Let's Encrypt 证书）
+ga.example.com {
+    reverse_proxy 127.0.0.1:8080
+}</pre><button class="copybtn" data-copy>复制</button></div>
+    </li>
+    <li><b>本机 Windows 端 <code class="inline">frpc.toml</code>：</b>
+      <div class="codeblock"><pre>serverAddr = "&lt;VPS_PUBLIC_IP&gt;"
+serverPort = 7000
+auth.method = "token"
+auth.token = "[REDACTED]"
+
+[[proxies]]
+name = "ga-admin-pwa"
+type = "http"
+localIP = "127.0.0.1"
+localPort = 51775
+customDomains = ["ga.example.com"]</pre><button class="copybtn" data-copy>复制</button></div>
+      测试运行 <code class="inline">frpc.exe -c frpc.toml</code>；长期运行建议通过 Windows 服务（如 NSSM）或计划任务保活，并保留本机 <code class="inline">server\.mobile_token</code> 口令门禁。
+    </li>
+  </ol>
+
+  <h3>4.4 验证公网可达</h3>
+  <p>手机或电脑浏览器打开你所选方案对应的 <code class="inline">https://&lt;公网域名&gt;/healthz</code>（Tailscale Funnel / ZeroNews / <code class="inline">ga.example.com</code>），应返回 HTTP 200 及与本机一致的 <code class="inline">"ok":true</code> JSON（并确认 TLS 证书有效、无安全警告）。</p>
+  <div class="okbox"><b>防火墙说明：</b>Funnel 流量由本机 tailscaled 服务代理到 <code class="inline">127.0.0.1:51775</code>（回环地址），一般<b>不需要</b>配置 Windows 防火墙入站规则。只有走局域网/ Tailscale 内网直连（<code class="inline">http://100.x.y.z:51775</code>）时才需要放行端口，参见 <code class="inline">ga-admin-mobile-pwa\TAILSCALE_ANDROID_SETUP.md</code> 第 3B 节。</div>
+</section><!-- ============ 5. 手机端安装 APK ============ -->
+<section class="card" id="s5">
+  <h2><span class="stepnum">5</span>手机端：安装 GA Admin APP</h2>
+
+  <h3>5.1 安装包信息</h3>
+  <table class="tbl">
+    <tr><th>项目</th><th>值</th></tr>
+    <tr><td>文件名</td><td><code class="inline">GA-Admin-debug.apk</code>（体积以实际交付为准）</td></tr>
+    <tr><td>界面版本</td><td>树状「我的电脑」列表（可保存多台电脑、探测在线状态，展开行可查看该电脑的工作区/项目）</td></tr>
+    <tr><td>包名</td><td><code class="inline">com.gaagent.gadmin</code></td></tr>
+    <tr><td>签名</td><td>debug v2 签名（自测包，非应用商店分发）</td></tr>
+    <tr><td>系统要求</td><td>Android 8.0+（minSdk 26）</td></tr>
+  </table>
+
+  <h3>5.2 传输并安装</h3>
+  <ol>
+    <li>把 <code class="inline">GA-Admin-debug.apk</code> 传到手机：数据线拷贝、微信/QQ 文件传输、网盘下载均可。</li>
+    <li>在手机上点击 APK 文件，按提示安装。系统可能提示「未知来源应用」或「已阻止」——这是 debug 签名 APK 的正常现象，到 <b>设置 → 允许来自此来源的应用</b> 后重试即可。</li>
+  </ol>
+  <div class="warnbox"><b>注意：</b>部分手机管家会把自签名 APK 报「风险应用」，属于对 debug 签名的误报，信任后继续安装即可。请勿把该 APK 转发给不可信的人，它内含你配置的服务器地址与口令。</div>
+
+  <h3>5.3 首次启动</h3>
+  <p>当前交付的 APK 为<b>树状「我的电脑」版</b>：首次启动直接进入「我的电脑」列表页——首次使用是空的，提示「还没有保存任何电脑。点右上角『+ 添加电脑』添加第一台。」，不会自动打开任何网址。接着做<a href="#s6">第 6 步</a>添加电脑配置即可。</p>
+  <div class="note"><b>从旧版升级：</b>如果手机上装过「单地址设置页」旧版（首次启动填一个服务器地址的那种），新版首次启动会把旧地址<b>自动迁移</b>为一个默认 profile（带 ★、排在列表最前），旧存储键随即清除；迁移项的名称取自旧地址、<b>口令为空</b>——若电脑端开了口令门禁，请在该 profile 的「编辑」里补填手机口令。</div>
+  <div class="note"><b>只支持 https：</b>APP 的 WebView 禁用了明文流量（cleartext=false），添加表单也会直接拒绝 http 地址（提示「不支持 http://，服务器地址必须 https:// 开头」）。服务器地址必须填 <code class="inline">https://</code> 开头的 Funnel 地址。</div>
+</section>
+
+<!-- ============ 6. APP 添加电脑配置 ============ -->
+<section class="card" id="s6">
+  <h2><span class="stepnum">6</span>APP 内：添加电脑与工作区（树状列表）</h2>
+  <div class="warnbox"><b>版本说明：</b>当前交付的 APK 为「我的电脑」树状列表版——每台电脑一行，展开可查看该电脑的工作区/项目。从旧版（单地址设置页）升级的用户，旧地址会在首次启动时自动迁移为默认 profile，见 5.3。</div>
+
+  <h3>6.1 添加电脑配置</h3>
+
+  <p>在列表页右上角点<b>「+ 添加电脑」</b>，弹出「添加电脑」表单，填写：</p>
+  <ul>
+    <li><b>名称</b>（占位提示「例如：家里的电脑」）、</li>
+    <li><b>服务器地址（必须 https://）：</b>第 4 步所选方案的公网地址，形如 <code class="inline">https://your-device.your-tailnet.ts.net</code> / <code class="inline">https://your-tunnel.zeronews.cc</code> / <code class="inline">https://ga.example.com</code>；</li>
+    <li><b>手机口令（可留空）：</b>第 3.1 步 <code class="inline">.mobile_token</code> 文件里的那行口令；电脑端没开口令门禁时可留空；</li>
+    <li><b>设为默认：</b>勾选后该 profile 带 ★ 标记并排在列表最前。</li>
+  </ul>
+  <p>点<b>「保存」</b>（「取消」放弃）。保存前 APP 会做格式校验：地址必须 <code class="inline">https://</code> 开头（http:// 会被拒绝并提示「不支持 http://，服务器地址必须 https:// 开头」）、不能带用户名/密码或 <code class="inline">?</code>/<code class="inline">#</code> 参数、不能与已有电脑重复（提示「这个服务器地址已经存在了」）。所有配置只存在手机本地（localStorage），不上传。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="添加电脑配置表单示意">
+      <rect x="10" y="10" width="280" height="540" rx="28" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <rect x="24" y="46" width="252" height="470" rx="10" fill="#0e131d" stroke="#2a3242"/>
+      <text x="150" y="34" text-anchor="middle" fill="#8b95a7" font-size="11">9:41</text>
+      <text x="42" y="80" fill="#e6eaf2" font-size="15" font-weight="bold">添加电脑</text>
+      <text x="42" y="118" fill="#8b95a7" font-size="11.5">名称</text>
+      <rect x="42" y="126" width="216" height="34" rx="8" fill="#121722" stroke="#2a3242"/>
+      <text x="54" y="148" fill="#6f7a8f" font-size="12">办公室电脑</text>
+      <text x="42" y="186" fill="#8b95a7" font-size="11.5">服务器地址（必须 https://）</text>
+      <rect x="42" y="194" width="216" height="34" rx="8" fill="#121722" stroke="#2a3242"/>
+      <text x="54" y="216" fill="#6f7a8f" font-size="11">https://your-device.your-tailnet.ts.net</text>
+      <text x="42" y="254" fill="#8b95a7" font-size="11.5">手机口令（可留空）</text>
+      <rect x="42" y="262" width="216" height="34" rx="8" fill="#121722" stroke="#2a3242"/>
+      <text x="54" y="284" fill="#6f7a8f" font-size="12">••••••••••••••••</text>
+      <rect x="42" y="306" width="14" height="14" rx="3" fill="#0d1119" stroke="#2a3242"/>
+      <text x="62" y="318" fill="#dbe3f0" font-size="11.5">设为默认</text>
+      <rect x="42" y="330" width="104" height="38" rx="10" fill="#1a2230" stroke="#2a3242"/>
+      <text x="94" y="354" text-anchor="middle" fill="#dbe3f0" font-size="13" font-weight="bold">取消</text>
+      <rect x="154" y="330" width="104" height="38" rx="10" fill="#2b6fe0"/>
+      <text x="206" y="354" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">保存</text>
+      <text x="150" y="396" text-anchor="middle" fill="#6f7a8f" font-size="10.5">名称与口令仅保存在手机本地，不会上传</text>
+    </svg>
+    <figcaption>图 3 · 添加电脑表单：名称 / 服务器地址（必须 https://）/ 手机口令（可留空）/ 设为默认（示意，文案与当前版本一致）</figcaption>
+  </figure>
+
+  <h3>6.2 列表页：树状「我的电脑」</h3>
+
+  <ul>
+    <li><b>电脑行：</b>每台电脑占一行，从左到右依次是展开箭头（<b>▶</b> 收起 / <b>▼</b> 展开）、★ 与「默认」徽标（仅默认项有）、电脑名称、服务器地址、在线状态徽标（<b>在线</b>绿 / <b>离线</b>红 / <b>检测中…</b>黄 / <b>未检测</b>灰）和行内<b>「进入」</b>按钮。APP 启动后自动并发探测各电脑的 <code class="inline">/healthz</code>；点右上角<b>「刷新」</b>可重新检测（有展开的行时也会一并重新拉取工作区）。</li>
+    <li><b>展开看工作区：</b>初始所有行都是收起的。点电脑行展开：先显示「加载中…」，成功后出现缩进的子节点——该电脑的每个<b>工作区/项目</b>一行（📁 名称 + 「打开 ›」），若存在未归入项目的会话还会有一行<b>「未分组」</b>（📄）；口令错误或电脑离线时显示「无法获取工作区（口令错误或离线）」。再点一次该行即收起。</li>
+    <li><b>进入/打开：</b>点行内<b>「进入」</b>，或直接点某个<b>工作区/项目</b>、<b>「未分组」</b>，APP 都用保存的地址和口令自动登录打开该电脑，无需再手动输 token。注意：当前网页版没有按项目直达的路由，点项目/未分组打开的是<b>该电脑的首页</b>，项目名只作展示标签，进入后请在网页里自行选择要用的项目。进入远端页面后，屏幕右下角出现原生悬浮按钮<b>「⇄ 切换电脑」</b>，点它回到列表页；列表页本身不显示该按钮。</li>
+    <li><b>默认项：</b>「设为默认」让该项带 ★ 与「默认」徽标并排在列表最前（当前版本启动后停留在列表页，不会自动进入默认项）。</li>
+    <li><b>编辑 / 删除：</b>每行下方有「设为默认」（默认项不显示）、「编辑」「删除」。「编辑」打开「编辑电脑」表单，可修改名称/地址/口令；「删除」打开编辑表单并让底部「删除这台电脑」按钮进入待确认状态——按钮变为<b>「再点一次确认删除」</b>，3.5 秒内再点一次才真正删除（超时自动恢复）。</li>
+  </ul>
+
+    <figure class="figure">
+    <svg viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="树状我的电脑列表页示意">
+      <rect x="10" y="10" width="280" height="540" rx="28" fill="#121722" stroke="#2a3242" stroke-width="2"/>
+      <rect x="24" y="46" width="252" height="470" rx="10" fill="#0e131d" stroke="#2a3242"/>
+      <text x="150" y="34" text-anchor="middle" fill="#8b95a7" font-size="11">9:41</text>
+      <text x="42" y="76" fill="#e6eaf2" font-size="15" font-weight="bold">我的电脑</text>
+      <rect x="164" y="60" width="40" height="22" rx="8" fill="#1a2230" stroke="#2a3242"/>
+      <text x="184" y="75" text-anchor="middle" fill="#dbe3f0" font-size="9.5">刷新</text>
+      <rect x="208" y="60" width="68" height="22" rx="8" fill="#2b6fe0"/>
+      <text x="242" y="75" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">+ 添加电脑</text>
+      <text x="42" y="98" fill="#6f7a8f" font-size="8.5">点电脑行展开查看工作区/项目；</text>
+      <text x="42" y="110" fill="#6f7a8f" font-size="8.5">点「进入」或项目可直接打开该电脑。</text>
+      <rect x="38" y="124" width="224" height="96" rx="12" fill="#121722" stroke="#4c8dff"/>
+      <text x="50" y="146" fill="#8b95a7" font-size="10">▼</text>
+      <text x="62" y="146" fill="#f5c451" font-size="11">★</text>
+      <text x="76" y="146" fill="#e6eaf2" font-size="12.5" font-weight="bold">办公室电脑</text>
+      <rect x="146" y="135" width="34" height="15" rx="5" fill="#241f10" stroke="#5b4a1f"/>
+      <text x="163" y="146" text-anchor="middle" fill="#f5c451" font-size="9">默认</text>
+      <rect x="206" y="134" width="48" height="18" rx="9" fill="#0f1d16" stroke="#1f4a33"/>
+      <circle cx="216" cy="143" r="3.5" fill="#37d67a"/>
+      <text x="224" y="147" fill="#6fe09a" font-size="9">在线</text>
+      <text x="50" y="168" fill="#94a3b8" font-size="9.5">https://your-device…ts.net</text>
+      <rect x="206" y="158" width="48" height="20" rx="8" fill="#2b6fe0"/>
+      <text x="230" y="172" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">进入</text>
+      <rect x="50" y="182" width="40" height="18" rx="8" fill="#1a2230" stroke="#2a3242"/>
+      <text x="70" y="195" text-anchor="middle" fill="#dbe3f0" font-size="9">编辑</text>
+      <rect x="96" y="182" width="40" height="18" rx="8" fill="#1b1113" stroke="#4a2020"/>
+      <text x="116" y="195" text-anchor="middle" fill="#ff8a8a" font-size="9">删除</text>
+      <rect x="38" y="228" width="224" height="98" rx="10" fill="#0e131c" stroke="#2a3242"/>
+      <text x="52" y="250" font-size="11">📁</text>
+      <text x="70" y="250" fill="#dbe3f0" font-size="11">写作工作区</text>
+      <text x="252" y="250" text-anchor="end" fill="#6f7a8f" font-size="9.5">打开 ›</text>
+      <text x="52" y="276" font-size="11">📁</text>
+      <text x="70" y="276" fill="#dbe3f0" font-size="11">代码项目</text>
+      <text x="252" y="276" text-anchor="end" fill="#6f7a8f" font-size="9.5">打开 ›</text>
+      <text x="52" y="302" font-size="11">📄</text>
+      <text x="70" y="302" fill="#dbe3f0" font-size="11">未分组</text>
+      <text x="252" y="302" text-anchor="end" fill="#6f7a8f" font-size="9.5">打开 ›</text>
+      <rect x="38" y="340" width="224" height="96" rx="12" fill="#121722" stroke="#2a3242"/>
+      <text x="50" y="362" fill="#8b95a7" font-size="10">▶</text>
+      <text x="62" y="362" fill="#e6eaf2" font-size="12.5" font-weight="bold">家里电脑</text>
+      <rect x="206" y="350" width="48" height="18" rx="9" fill="#1d1010" stroke="#4a2020"/>
+      <circle cx="216" cy="359" r="3.5" fill="#e55353"/>
+      <text x="224" y="363" fill="#ff8a8a" font-size="9">离线</text>
+      <text x="50" y="384" fill="#94a3b8" font-size="9.5">https://laptop…ts.net</text>
+      <rect x="206" y="374" width="48" height="20" rx="8" fill="#2b6fe0"/>
+      <text x="230" y="388" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">进入</text>
+      <rect x="50" y="398" width="56" height="18" rx="8" fill="#1a2230" stroke="#2a3242"/>
+      <text x="78" y="411" text-anchor="middle" fill="#dbe3f0" font-size="9">设为默认</text>
+      <rect x="112" y="398" width="40" height="18" rx="8" fill="#1a2230" stroke="#2a3242"/>
+      <text x="132" y="411" text-anchor="middle" fill="#dbe3f0" font-size="9">编辑</text>
+      <rect x="158" y="398" width="40" height="18" rx="8" fill="#1b1113" stroke="#4a2020"/>
+      <text x="178" y="411" text-anchor="middle" fill="#ff8a8a" font-size="9">删除</text>
+      <rect x="24" y="452" width="252" height="48" rx="10" fill="#121722" stroke="#2a3242"/>
+      <text x="150" y="472" text-anchor="middle" fill="#dbe3f0" font-size="10.5">进入远端页面后，右下角出现</text>
+      <text x="150" y="490" text-anchor="middle" fill="#6f7a8f" font-size="9.5">「⇄ 切换电脑」悬浮按钮</text>
+    </svg>
+    <figcaption>图 4 · 树状「我的电脑」：电脑行（▶/▼、★默认、状态徽标、「进入」）与展开的工作区/项目子节点、「未分组」（示意，文案与当前版本一致）</figcaption>
+  </figure>
+
+
+  <div class="note"><b>口令换了怎么办？</b>电脑端修改 <code class="inline">.mobile_token</code> 并重启服务后，回到 APP 编辑对应 profile，把新口令填进去即可。多台电脑各用各的口令，互不影响。</div>
+</section><!-- ============ 7. 验证清单 ============ -->
+<section class="card" id="s7">
+  <h2><span class="stepnum">7</span>验证清单</h2>
+  <p>按顺序逐项验证，全部通过即配置完成（勾选状态保存在本机浏览器）：</p>
+  <ul class="checklist" id="verify-list">
+    <li><input type="checkbox" id="v1"><label for="v1"><b>电脑本机：</b><code class="inline">http://127.0.0.1:51775/healthz</code> 返回 <code class="inline">"ok":true</code>、<code class="inline">"auth_enabled":true</code>、<code class="inline">"upstream_ok":true</code></label></li>
+    <li><input type="checkbox" id="v2"><label for="v2"><b>Funnel 状态：</b><code class="inline">tailscale funnel status</code> 显示映射到 <code class="inline">http://127.0.0.1:51775</code>，并给出 <code class="inline">https://…ts.net</code> 地址</label></li>
+    <li><input type="checkbox" id="v3"><label for="v3"><b>公网可达：</b>手机浏览器打开 <code class="inline">https://你的Funnel域名/healthz</code> 返回同样的 <code class="inline">"ok":true</code>（本机实测约 3.8 秒属正常）</label></li>
+    <li><input type="checkbox" id="v4"><label for="v4"><b>网页登录：</b>手机浏览器打开 Funnel 首页，出现登录页，输入 <code class="inline">.mobile_token</code> 口令后进入 GA admin 界面</label></li>
+    <li><input type="checkbox" id="v5"><label for="v5"><b>APP 安装：</b>APK 安装成功并能启动（无「解析软件包出错」提示）</label></li>
+    <li><input type="checkbox" id="v6"><label for="v6"><b>APP 配置：</b>「我的电脑」列表显示该电脑为<b>在线</b>（可点右上角「刷新」重测），点电脑行展开能看到工作区/项目子节点，点「进入」自动登录成功</label></li>
+    <li><input type="checkbox" id="v7"><label for="v7">（可选）<b>PWA 快捷方式：</b>手机浏览器打开 Funnel 地址 → 菜单「添加到主屏幕」，桌面出现独立入口</label></li>
+  </ul>
+</section>
+
+<!-- ============ 8. FAQ ============ -->
+<section class="card" id="s8">
+  <h2><span class="stepnum">8</span>FAQ · 排查表</h2>
+
+  <details class="faq"><summary>电脑本机 healthz 打不开 / 连接被拒绝</summary><div class="body">51775 服务没启动或已退出。重新运行 <b>server\run_mobile_token.bat</b>，看窗口是否报错；日志在同目录 <b>mobile_run.log</b>。端口被旧进程占用时先跑 <b>stop_mobile.bat</b> 再启动。</div></details>
+
+  <details class="faq"><summary>healthz 里 "upstream_ok":false</summary><div class="body">上游 ga-admin（127.0.0.1:51772）没在运行。先启动 GA Admin 主程序，再刷新 healthz。反代服务本身正常，只是它转发的那一头没起来。</div></details>
+
+  <details class="faq"><summary>healthz 里 "auth_enabled":false（口令门禁没开）</summary><div class="body">服务没读到 <b>server\.mobile_token</b>：检查文件是否存在、是否写了第一行口令；改完后用 <b>stop_mobile.bat</b> 停止再重新 <b>run_mobile_token.bat</b>。公网发布时务必让门禁为 true。</div></details>
+
+  <details class="faq"><summary>提示「tailscale 不是内部或外部命令」</summary><div class="body">PowerShell 的 PATH 里没有 tailscale。用完整路径执行：<b>"C:\Program Files\Tailscale\tailscale.exe" funnel --bg 51775</b>（本机实测该目录即安装位置）；或重开一个 PowerShell 窗口再试。</div></details>
+
+  <details class="faq"><summary>Funnel 地址打不开 / 显示无法访问</summary><div class="body">按顺序排查：① 电脑是否在线、Tailscale 是否登录（<b>tailscale status</b>）；② 是否执行过 <b>tailscale funnel --bg 51775</b>（<b>tailscale funnel status</b> 应显示映射）；③ 管理后台是否已开启 <b>HTTPS Certificates</b>（没开则签不出公网证书）；④ 电脑端 51775 服务是否在跑。本机实测公网响应约 3.8 秒，首次打开慢属正常，多等几秒。</div></details>
+
+  <details class="faq"><summary>APP 里地址校验失败 / 一直加载不出来</summary><div class="body">地址必须是 <b>https://</b> 开头——添加表单会直接拒绝 http（提示「不支持 http://，服务器地址必须 https:// 开头」），APP 也禁用了明文流量（cleartext=false）。另外地址不能带用户名/密码或 ?/# 参数，不能与已有电脑重复。确认填的是 Funnel 的 https 地址且第 7 节 v3 已通过。</div></details>
+
+  <details class="faq"><summary>登录页反复要求输入口令 / 提示口令错误</summary><div class="body">profile 里保存的口令与电脑端 <b>server\.mobile_token</b> 第一行不一致。在电脑上 <b>Get-Content .mobile_token</b> 核对，改电脑端后要重启服务，并同步更新 APP 里的 profile。</div></details>
+  <details class="faq"><summary>展开电脑行提示「无法获取工作区（口令错误或离线）」</summary><div class="body">拉取工作区列表失败，两种原因：该 profile 保存的口令与电脑端 <b>.mobile_token</b> 不一致，或电脑端服务/Funnel 没开（电脑离线）。先核对口令（见上一条），再确认该电脑状态为「在线」；点右上角「刷新」会重新检测并重新拉取已展开行的工作区。</div></details>
+
+  <details class="faq"><summary>页面显示旧版本 / 缓存内容</summary><div class="body">PWA 有本地缓存。在页面内「更多 → 离线缓存 → 清除缓存」，或等顶部出现「发现新版本」横幅点刷新；顽固时可卸载 APP 重装（配置会丢失，重新添加 profile 即可）。</div></details>
+
+  <details class="faq"><summary>手机和电脑在同一个 WiFi，能不走 Funnel 吗？</summary><div class="body">可以。给电脑装 Tailscale 后用内网地址 <b>http://100.x.y.z:51775</b> 直连（需按 TAILSCALE_ANDROID_SETUP.md 3B 节放行防火墙）；但 APP 的 WebView 禁用明文 http，此方式只适合手机浏览器访问。日常推荐仍用 https 的 Funnel 地址。</div></details>
+
+  <details class="faq"><summary>为什么不用 Cloudflare Tunnel / ZeroTier？</summary><div class="body">本项目根目录的 <b>cf_tunnel_vs_zerotier_report.md</b> 有实测对比：Cloudflare Tunnel 延迟更低但要多一个 CF 账号与域名；Tailscale Funnel 零额外配置、本机已跑通，且自带口令门禁。追求更低延迟可换 CF Tunnel，步骤框架相同。</div></details>
+</section>
+
+<!-- ============ 9. 自动化 Agent ============ -->
+<section class="card" id="s9">
+  <h2><span class="stepnum">9</span>面向自动化 Agent</h2>
+  <p>本页内嵌了机器可读的步骤数据，供 Agent 直接解析执行：</p>
+  <ul>
+    <li><b>HTML 内嵌：</b>本文档底部 <code class="inline">&lt;script type="application/json" id="agent-steps"&gt;</code> 内含完整步骤 JSON（与 <code class="inline">tutorial.json</code> 同构）。</li>
+    <li><b>独立文件：</b>同目录 <code class="inline">tutorial.json</code>（结构化步骤）与 <code class="inline">AGENT_QUICKSTART.md</code>（命令优先的精简版）。</li>
+    <li><b>约定：</b>每个步骤含 <code class="inline">id / section / platform / actions / commands / expected / verify</code> 字段；<code class="inline">verify</code> 给出可自动判定的通过条件（如 healthz 返回 ok:true）。</li>
+  </ul>
+  <div class="note"><b>Agent 注意事项：</b>① 所有命令在 Windows PowerShell 执行；② 涉及口令的文件（<code class="inline">.mobile_token</code>）只读不写、不回显到日志；③ <code class="inline">tailscale</code> 不在 PATH 时用 <code class="inline">C:\Program Files\Tailscale\tailscale.exe</code> 全路径；④ 不要修改服务源码与 APK，本教程只涉及启动/停止与 Funnel 开关。</div>
+</section>
+
+<footer>
+  GA Admin 手机版安装配置教程 · 更新于 2026-12-19（已脱敏） · 配套文件：tutorial.json / AGENT_QUICKSTART.md
+</footer>
+
+<script type="application/json" id="agent-steps">
+{
+  "meta": {
+    "title": "GA Admin 手机版安装配置",
+    "verified_at": "2026-12-17",
+    "updated_at": "2026-12-19",
+    "platform": "windows-pc + android",
+    "source": "tutorial/index.html#agent-steps",
+    "facts": {
+      "mobile_service_port": 51775,
+      "mobile_service_dir": "<YOUR_GA_DIR>/ga-admin-mobile-pwa/server",
+      "start_script": "run_mobile_token.bat",
+      "stop_script": "stop_mobile.bat",
+      "token_file": "server/.mobile_token (first line = password)",
+      "upstream": "127.0.0.1:51772 (ga-admin)",
+      "healthz": "http://127.0.0.1:51775/healthz",
+      "tailscale_cli": "C:/Program Files/Tailscale/tailscale.exe",
+      "funnel_cmd": "tailscale funnel --bg 51775",
+      "funnel_url_pattern": "https://your-device.your-tailnet.ts.net",
+      "zeronews_type": "official hosted edge node (not self-hosted cloud server)",
+      "zeronews_workdir": "%USERPROFILE%/zeronews",
+      "zeronews_admin_port": 37271,
+      "zeronews_task_name": "\\ZeroNewsClient",
+      "zeronews_url_pattern": "https://your-tunnel.zeronews.cc",
+      "zeronews_free_quota": "1 tunnel, 1 client, 1 domain, 1Mbps, 1GB/month, concurrency 5, logs 3d",
+      "self_hosted_stack": "FRP (frpc/frps) + lightweight VPS + Caddy auto HTTPS",
+      "self_hosted_url_pattern": "https://ga.example.com",
+      "self_hosted_ports": "VPS 80/443 (Caddy), 7000 (frps control); vhostHTTPPort 8080 bound to 127.0.0.1 only",
+      "self_hosted_cost_ref": "VPS ~60-200 CNY/year (3-6Mbps typical); ICP filing needed for mainland domain 80/443, or HK/SG VPS",
+      "apk": "GA-Admin-debug.apk",
+      "apk_pkg": "com.gaagent.gadmin",
+      "apk_min_sdk": 26,
+      "cleartext": false,
+      "apk_ui": "树状「我的电脑」列表（工作区/项目展开，ga_profiles 本地存储）"
+    }
+  },
+  "steps": [
+    {
+      "id": "s3-token",
+      "section": "3.1",
+      "title": "设置手机口令",
+      "platform": "windows",
+      "actions": [
+        "确保 server/.mobile_token 存在且第一行为随机口令（勿回显口令内容）"
+      ],
+      "commands": [
+        "Test-Path \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\.mobile_token\""
+      ],
+      "expected": "返回 True 且文件第一行非空",
+      "verify": "token file exists and non-empty first line"
+    },
+    {
+      "id": "s3-start",
+      "section": "3.2",
+      "title": "启动 51775 移动服务",
+      "platform": "windows",
+      "actions": [
+        "运行 server/run_mobile_token.bat（保持窗口）"
+      ],
+      "commands": [
+        "Start-Process \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\run_mobile_token.bat\""
+      ],
+      "expected": "服务启动，日志写入 mobile_run.log",
+      "verify": "port 51775 LISTENING"
+    },
+    {
+      "id": "s3-health",
+      "section": "3.3",
+      "title": "本机健康检查",
+      "platform": "windows",
+      "actions": [],
+      "commands": [
+        "curl http://127.0.0.1:51775/healthz"
+      ],
+      "expected": "ok:true, auth_enabled:true, upstream_ok:true",
+      "verify": "JSON fields ok==true && auth_enabled==true && upstream_ok==true"
+    },
+    {
+      "id": "s4a-funnel",
+      "section": "4.1",
+      "title": "方案 A：开启 Tailscale Funnel",
+      "platform": "windows",
+      "actions": [
+        "Tailscale 已登录，后台已开 MagicDNS 与 HTTPS Certificates"
+      ],
+      "commands": [
+        "tailscale funnel --bg 51775",
+        "tailscale funnel status"
+      ],
+      "expected": "输出 https://your-device.your-tailnet.ts.net，status 显示 proxy http://127.0.0.1:51775",
+      "verify": "funnel status contains ts.net url"
+    },
+    {
+      "id": "s4b-zeronews",
+      "section": "4.2",
+      "title": "方案 B：ZeroNews 托管穿透与本机客户端守护",
+      "platform": "windows",
+      "actions": [
+        "确认了解 ZeroNews 使用官方托管边缘节点（非自建云端服务器），免费档限制 1 隧道/1 客户端/1 域名/1Mbps/1GB 月流量/并发 5",
+        "下载官方 zeronews.exe 放至 %USERPROFILE%\\zeronews 并执行 login 浏览器授权绑定（记录 <YOUR_CLIENT_ID>）",
+        "创建 HTTPS 隧道映射 127.0.0.1:51775，获取公网地址 https://your-tunnel.zeronews.cc",
+        "无管理员权限时创建 zn_guard.ps1（探测 127.0.0.1:37271）并注册计划任务 \\ZeroNewsClient（InteractiveToken，登录+每5分钟周期触发）；如需开机服务则管理员执行 zeronews service install"
+      ],
+      "commands": [
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" login",
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" add https --local_ip=127.0.0.1 --port=51775 --json",
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" status --json",
+        "schtasks /create /tn ZeroNewsClient /xml \"%USERPROFILE%\\zeronews\\ZeroNewsClient.xml\" /f"
+      ],
+      "expected": "status 显示 login:true, connected:true, endpoint_count:1，37271 端口监听",
+      "verify": "port 37271 LISTENING && zeronews status connected==true"
+    },
+    {
+      "id": "s4c-frp-vps-caddy",
+      "section": "4.3",
+      "title": "方案 C：自建云端服务器（FRP + 轻量 VPS + Caddy 自动 HTTPS）",
+      "platform": "linux-vps + windows",
+      "actions": [
+        "准备轻量 VPS（约 60-200 元/年，3-6Mbps 常见；未备案域名选港/新区域 VPS）并将 ga.example.com A 记录指向 <VPS_PUBLIC_IP>",
+        "VPS 安装 frps（systemd 保活，开放 7000，vhostHTTPPort 8080 仅绑 127.0.0.1，配置强随机 auth.token）与 Caddy（开放 80/443，Caddyfile 反代至 127.0.0.1:8080 自动申请 TLS 证书）",
+        "本机 Windows 配置 frpc.toml 映射 127.0.0.1:51775 到 customDomains=[\"ga.example.com\"]，用 Windows 服务或计划任务保活",
+        "保留本机 .mobile_token 口令门禁"
+      ],
+      "commands": [
+        "frpc.exe -c frpc.toml",
+        "curl https://ga.example.com/healthz"
+      ],
+      "expected": "Caddy TLS 证书有效，HTTPS 请求返回 HTTP 200 且 ok:true",
+      "verify": "HTTPS 200 && valid TLS && body contains \"ok\":true"
+    },
+    {
+      "id": "s4-public",
+      "section": "4.4",
+      "title": "公网可达验证",
+      "platform": "any",
+      "actions": [
+        "按所选方案验证对应 HTTPS 地址的 /healthz"
+      ],
+      "commands": [
+        "curl https://your-device.your-tailnet.ts.net/healthz",
+        "curl https://your-tunnel.zeronews.cc/healthz",
+        "curl https://ga.example.com/healthz"
+      ],
+      "expected": "所选方案返回 HTTP 200 且 ok:true",
+      "verify": "HTTP 200 && body contains \"ok\":true"
+    },
+    {
+      "id": "s5-install",
+      "section": "5.2",
+      "title": "手机安装 APK",
+      "platform": "android",
+      "actions": [
+        "传输 GA-Admin-debug.apk 到手机并安装，允许未知来源"
+      ],
+      "commands": [],
+      "expected": "安装成功，APP 可启动",
+      "verify": "package com.gaagent.gadmin installed"
+    },
+    {
+      "id": "s6-profile",
+      "section": "6.1",
+      "title": "APP 添加电脑 profile",
+      "platform": "android",
+      "actions": [
+        "打开 APP →「我的电脑」列表页 → 点「+ 添加电脑」",
+        "填名称 / 所选方案的 https 地址 / 手机口令（可留空）/ 设为默认",
+        "点「保存」"
+      ],
+      "commands": [],
+      "expected": "profile 出现在列表且显示在线",
+      "verify": "profile online status == online"
+    },
+    {
+      "id": "s7-final",
+      "section": "7",
+      "title": "最终验证",
+      "platform": "android",
+      "actions": [
+        "点电脑行「进入」按钮（或展开行后点某个工作区/「未分组」）"
+      ],
+      "commands": [],
+      "expected": "自动登录进入 GA admin 界面",
+      "verify": "admin UI loaded without token prompt"
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  // 复制按钮
+  document.querySelectorAll('.codeblock').forEach(function (block) {
+    var btn = block.querySelector('[data-copy]');
+    var pre = block.querySelector('pre');
+    if (!btn || !pre) return;
+    btn.addEventListener('click', function () {
+      var text = pre.textContent;
+      var done = function () {
+        btn.textContent = '已复制';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+  // 清单勾选持久化
+  ['prep-list', 'verify-list'].forEach(function (id) {
+    var list = document.getElementById(id);
+    if (!list) return;
+    var key = 'ga-tutorial-' + id;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    list.querySelectorAll('input[type=checkbox]').forEach(function (cb) {
+      if (saved[cb.id]) { cb.checked = true; cb.closest('li').classList.add('checked'); }
+      cb.addEventListener('change', function () {
+        cb.closest('li').classList.toggle('checked', cb.checked);
+        saved[cb.id] = cb.checked;
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>

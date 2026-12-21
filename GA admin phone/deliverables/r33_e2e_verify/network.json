@@ -1,0 +1,235 @@
+[
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/",
+  "t_req": 1797610719424,
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "t_hdr": 1797610719424
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/styles/app.css",
+  "t_req": 1797610719441,
+  "status": 200,
+  "ct": "text/css; charset=utf-8",
+  "t_hdr": 1797610719441
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/theme-boot.js",
+  "t_req": 1797610719442,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719442
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/core/theme.js",
+  "t_req": 1797610719444,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719444
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/app.js",
+  "t_req": 1797610719444,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719444
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/core/icons.js",
+  "t_req": 1797610719449,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719450
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/core/router.js",
+  "t_req": 1797610719450,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719451
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/core/ui.js",
+  "t_req": 1797610719450,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719451
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/pages/chat.js",
+  "t_req": 1797610719498,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719498
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/src/core/api.js",
+  "t_req": 1797610719501,
+  "status": 200,
+  "ct": "application/javascript",
+  "t_hdr": 1797610719501
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/sessions",
+  "t_req": 1797610719508,
+  "status": 401,
+  "ct": "application/json",
+  "t_hdr": 1797610719513
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/state",
+  "t_req": 1797610719508,
+  "status": 401,
+  "ct": "application/json",
+  "t_hdr": 1797610719513
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/slash-commands",
+  "t_req": 1797610719508,
+  "status": 401,
+  "ct": "application/json",
+  "t_hdr": 1797610719513
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/models",
+  "t_req": 1797610719508,
+  "status": 401,
+  "ct": "application/json",
+  "t_hdr": 1797610719513
+ },
+ {
+  "method": "POST",
+  "url": "http://127.0.0.1:51775/api/mobile-auth/login",
+  "t_req": 1797610719918,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610719928
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/sessions",
+  "t_req": 1797610719926,
+  "status": 200,
+  "ct": "application/json; charset=utf-8",
+  "t_hdr": 1797610720224
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/state",
+  "t_req": 1797610719926,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610720637
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/slash-commands",
+  "t_req": 1797610719928,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610719934
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/models",
+  "t_req": 1797610719928,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610720010
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/extra-system-prompt-presets",
+  "t_req": 1797610720638,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610720649
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/session/b3e40369-1d59-b787-08f2-490605eb5c7c",
+  "t_req": 1797610720650,
+  "status": 200,
+  "ct": "application/json; charset=utf-8",
+  "t_hdr": 1797610720841
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/sessions",
+  "t_req": 1797610720839,
+  "status": 200,
+  "ct": null,
+  "t_hdr": 1797610721033
+ },
+ {
+  "method": "POST",
+  "url": "http://127.0.0.1:51775/api/chat/session/new",
+  "t_req": 1797610721137,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610721143
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/sessions",
+  "t_req": 1797610721143,
+  "status": 200,
+  "ct": null,
+  "t_hdr": 1797610721330
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/session/496d8842-c7d0-0bff-e384-faa042c93baf",
+  "t_req": 1797610721146,
+  "status": 200,
+  "ct": "application/json; charset=utf-8",
+  "t_hdr": 1797610721186
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/session/496d8842-c7d0-0bff-e384-faa042c93baf",
+  "t_req": 1797610721335,
+  "status": 200,
+  "ct": "application/json; charset=utf-8",
+  "t_hdr": 1797610721339
+ },
+ {
+  "method": "POST",
+  "url": "http://127.0.0.1:51775/api/chat/496d8842-c7d0-0bff-e384-faa042c93baf",
+  "t_req": 1797610721347,
+  "status": 200,
+  "ct": "application/x-ndjson; charset=utf-8",
+  "t_hdr": 1797610721747,
+  "stream_body": "body=?B events=?"
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/session/496d8842-c7d0-0bff-e384-faa042c93baf",
+  "t_req": 1797610739087,
+  "status": 200,
+  "ct": "application/json; charset=utf-8",
+  "t_hdr": 1797610739088
+ },
+ {
+  "method": "GET",
+  "url": "http://127.0.0.1:51775/api/chat/state",
+  "t_req": 1797610739087,
+  "status": 200,
+  "ct": "application/json",
+  "t_hdr": 1797610739490
+ }
+]

@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>GA Admin · 我的电脑</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0b0e14; color: #e6eaf2; min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 16px 14px calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; }
+  .topbar h1 { font-size: 21px; margin: 0; }
+  .top-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+  .hint { color: #8b95a7; font-size: 12px; margin: 0 0 12px; line-height: 1.5; }
+  .btn {
+    border: 1px solid #2a3242; background: #1a2230; color: #dbe3f0; border-radius: 10px;
+    padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 42px;
+  }
+  .btn:active { opacity: .75; }
+  .btn-sm { padding: 8px 12px; font-size: 13px; min-height: 38px; flex: 0 0 auto; }
+  .btn-xs { padding: 5px 10px; font-size: 12px; min-height: 32px; border-radius: 8px; flex: 0 0 auto; }
+  .btn-primary { background: #2b6fe0; border-color: #2b6fe0; color: #fff; }
+  .btn-primary:active { background: #235cc0; }
+  .btn-danger { color: #ff8a8a; border-color: #4a2020; background: #1b1113; }
+  .btn-danger.armed { background: #7a1f1f; color: #fff; border-color: #7a1f1f; }
+  .empty {
+    border: 1px dashed #2a3242; border-radius: 14px; padding: 26px 16px; text-align: center;
+    color: #8b95a7; font-size: 14px; line-height: 1.7;
+  }
+
+  /* ---- 树状节点：电脑（一级） ---- */
+  .node {
+    border: 1px solid #222a3a; background: #121722; border-radius: 12px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .node-row {
+    display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px;
+    cursor: pointer; user-select: none;
+  }
+  .node-row:active { background: #161d2b; }
+  .arrow { width: 16px; text-align: center; color: #8b95a7; font-size: 12px; flex: 0 0 auto; }
+  .node-main { flex: 1; min-width: 0; }
+  .name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .star { color: #f5c451; font-size: 14px; line-height: 1; }
+  .name { font-size: 16px; font-weight: 600; word-break: break-word; }
+  .badge-default {
+    font-size: 11px; color: #f5c451; border: 1px solid #5b4a1f; background: #241f10;
+    border-radius: 6px; padding: 1px 6px; line-height: 1.4;
+  }
+  .url { margin-top: 3px; font-size: 12px; color: #7e8aa0; word-break: break-all; }
+  .addrs { margin-top: 4px; }
+  .addr-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 2px 0; font-size: 12px; color: #8b95a7; }
+  .addr-line .tag {
+    font-size: 10px; color: #8b95a7; border: 1px solid #2a3242; border-radius: 5px;
+    padding: 0 5px; line-height: 1.5; flex: 0 0 auto;
+  }
+  .addr-line .aurl { color: #7e8aa0; word-break: break-all; flex: 1 1 auto; min-width: 0; }
+  .addr-line.active .aurl { color: #dbe3f0; }
+  .addr-line.active .tag { color: #6fa8ff; border-color: #24437a; background: #0f1a2d; }
+  .addr-line .alat { font-size: 11px; color: #8b95a7; flex: 0 0 auto; }
+  .addr-line .best {
+    font-size: 10px; color: #6fe09a; border: 1px solid #1f4a33; background: #0f1d16;
+    border-radius: 6px; padding: 0 5px; line-height: 1.5; flex: 0 0 auto;
+  }
+  .addr-line .btn-enter-line {
+    flex: 0 0 auto; font-size: 11px; line-height: 1.4; color: #9cc4ff;
+    background: #14233d; border: 1px solid #2b4a7d; border-radius: 999px;
+    padding: 2px 8px; cursor: pointer; white-space: nowrap;
+  }
+  .addr-line .btn-enter-line:active { background: #1d3157; }
+  .hint-sub { color: #6f7b90; font-size: 11px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11px; white-space: nowrap;
+    border-radius: 999px; padding: 2px 7px; border: 1px solid #2a3242; color: #8b95a7; background: #0f131c;
+    flex: 0 0 auto;
+  }
+  .status .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b6678; display: inline-block; }
+  .status.st-online { color: #6fe09a; border-color: #1f4a33; background: #0f1d16; }
+  .status.st-online .dot { background: #37d67a; }
+  .status.st-offline { color: #ff8a8a; border-color: #4a2020; background: #1d1010; }
+  .status.st-offline .dot { background: #e55353; }
+  .status.st-checking .dot { background: #f5c451; animation: pulse 1s infinite ease-in-out; }
+  .status.st-unknown .dot { background: #5b6678; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .node-actions { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 10px 36px; }
+
+  /* ---- 展开后的子节点：工作区/项目（二级） ---- */
+  .children { border-top: 1px solid #1d2533; background: #0e131c; padding: 4px 8px 8px 34px; }
+  .child {
+    display: flex; align-items: center; gap: 8px; padding: 10px 8px;
+    border-radius: 8px; font-size: 14px; color: #dbe3f0; cursor: pointer;
+  }
+  .child:active { background: #1a2230; }
+  .child .ico { font-size: 14px; flex: 0 0 auto; }
+  .child .cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+  .child .go { font-size: 11px; color: #6fa8ff; flex: 0 0 auto; }
+  .tip { font-size: 12px; color: #8b95a7; padding: 9px 8px; }
+  .tip.err { color: #ff8a8a; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.62); display: flex;
+    align-items: flex-end; justify-content: center; z-index: 20;
+  }
+  .overlay[hidden] { display: none; }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+    background: #121722; border-radius: 18px 18px 0 0; border: 1px solid #222a3a;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .sheet h3 { margin: 0 0 14px; font-size: 17px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; color: #a9b3c6; margin-bottom: 6px; }
+  .field input[type=text], .field input[type=url], .field input[type=password] {
+    width: 100%; padding: 12px 13px; font-size: 16px; border-radius: 10px;
+    border: 1px solid #2a3242; background: #0d1119; color: #e6eaf2; outline: none;
+  }
+  .field input:focus { border-color: #4c8dff; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #dbe3f0; margin: 4px 0 10px; }
+  .check input { width: 18px; height: 18px; accent-color: #2b6fe0; }
+  .err { color: #ff7a7a; font-size: 13px; min-height: 18px; margin-top: 2px; }
+  .form-actions { display: flex; gap: 10px; margin-top: 4px; }
+  .form-actions .btn { flex: 1; }
+  #f-del { width: 100%; margin-top: 10px; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(8px); background: #232d40; color: #e6eaf2;
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; max-width: 86vw;
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <h1>我的电脑</h1>
+    <div class="top-actions">
+      <button type="button" class="btn btn-sm" id="refresh">刷新</button>
+      <button type="button" class="btn btn-sm btn-primary" id="add-btn">+ 添加电脑</button>
+    </div>
+  </header>
+  <p class="hint">点电脑行展开查看工作区/项目；点「进入」自动走较快线路；点主/备地址旁的「进此线」可手动指定通道。主/备两条地址会并发测速，自动走延迟更低的那条（标「较快」）。进入后点左上角「⇄ 切换」回到这里。</p>
+  <div id="list"></div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="form-title">
+    <h3 id="form-title">添加电脑</h3>
+    <form id="pform" autocomplete="off">
+      <div class="field">
+        <label for="f-name">名称</label>
+        <input id="f-name" type="text" maxlength="40" placeholder="例如：家里的电脑">
+      </div>
+      <div class="field">
+        <label for="f-url">服务器地址（公网必须 https://，局域网可用 http://）</label>
+        <input id="f-url" type="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="http://192.168.1.50:51775 或 https://your-name.ts.net">
+      </div>
+      <div class="field">
+        <label for="f-url2">备用地址（可选，公网 https://）</label>
+        <input id="f-url2" type="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://your-name.zeronews.cc">
+        <div class="hint-sub" style="margin-top:4px">两地址共用同一个手机口令；留空则只用主地址。探测时并发测速，自动选用延迟更低的线路。主地址可填局域网直连（如 http://192.168.x.x:51775），备用地址填公网 https://。</div>
+      </div>
+      <div class="field">
+        <label for="f-token">手机口令（可留空）</label>
+        <input id="f-token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="GA_MOBILE_TOKEN">
+      </div>
+      <label class="check"><input id="f-default" type="checkbox"> 设为默认</label>
+      <div class="err" id="f-err"></div>
+      <div class="form-actions">
+        <button type="button" class="btn" id="f-cancel">取消</button>
+        <button type="submit" class="btn btn-primary" id="f-save">保存</button>
+      </div>
+      <button type="button" class="btn btn-danger" id="f-del" hidden>删除这台电脑</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PKEY = 'ga_profiles';
+  var OLD_KEY = 'ga_admin_server_url';
+  var PROBE_FALLBACK_MS = 13000;
+  var PROJECTS_FALLBACK_MS = 15000;
+
+  var profiles = [];
+  var statusMap = {};    // url -> 'checking' | 'online' | 'offline' | 'unknown'
+  var probeTimer = null;
+  var expanded = {};     // profile.id -> true（仅内存，初始全收起）
+  var projState = {};    // profile.id -> { status:'loading'|'ok'|'err', projects:[{id,name}], ungrouped:bool, error:'' }
+  var projKey = {};      // profile.id -> 本次取工作区所用的地址（测速择优结果）
+  var projTimer = null;
+  var editingId = null;
+  var delArmed = false;
+  var delArmTimer = null;
+  var toastTimer = null;
+
+  function el(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function newId() {
+    return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function hostnameOf(url) {
+    try { return new URL(url).hostname || url; } catch (e) { return url; }
+  }
+
+  /* 私有局域网主机：严格 4 段 IPv4 且落在 RFC1918 网段，或 *.local（与原生 isPrivateLanHost 规则一致） */
+  function isPrivateLanHost(host) {
+    var h = String(host || '').toLowerCase();
+    if (h.slice(-6) === '.local') {
+      var label = h.slice(0, -6);
+      if (!label) return false;
+      var parts = label.split('.');
+      for (var i = 0; i < parts.length; i++) {
+        if (!parts[i] || parts[i].length > 63) return false;
+        if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(parts[i])) return false;
+      }
+      return true;
+    }
+    var m = /^(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})$/.exec(h);
+    if (!m) return false;
+    var o = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+    for (var j = 0; j < 4; j++) if (o[j] > 255) return false;
+    if (o[0] === 10) return true;
+    if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return true;
+    if (o[0] === 192 && o[1] === 168) return true;
+    return false;
+  }
+
+  /* 放行 https:// 及私有局域网（RFC1918 / *.local）http://；去尾斜杠；保留主机与路径前缀，拒绝 query/hash/账号密码 */
+  function normalizeUrl(raw, label) {
+    label = label || '服务器地址';
+    var v = String(raw == null ? '' : raw).trim();
+    if (!v) return { ok: false, msg: '请输入' + label };
+    var isHttps = /^https:\/\//i.test(v);
+    var isHttp = /^http:\/\//i.test(v);
+    if (!isHttps && !isHttp) return { ok: false, msg: label + '必须以 https:// 开头（局域网可用 http://）' };
+    v = v.replace(/\/+$/, '');
+    var u;
+    try { u = new URL(v); } catch (e) { return { ok: false, msg: '地址格式不正确' }; }
+    if (!u.hostname) return { ok: false, msg: '地址格式不正确' };
+    if (isHttps) {
+      if (u.protocol !== 'https:') return { ok: false, msg: '地址格式不正确' };
+    } else {
+      if (u.protocol !== 'http:') return { ok: false, msg: '地址格式不正确' };
+      if (!isPrivateLanHost(u.hostname)) {
+        return { ok: false, msg: label + '：公网地址必须以 https:// 开头；仅局域网 IP（如 192.168.x.x）允许 http://' };
+      }
+    }
+    if (u.username || u.password) return { ok: false, msg: '地址里请不要填写用户名或密码' };
+    if (u.search || u.hash) return { ok: false, msg: '地址里请不要带 ? 或 # 参数' };
+    var path = u.pathname.replace(/\/+$/, '');
+    return { ok: true, url: u.protocol + '//' + u.host + path };
+  }
+
+  function findBy(id) {
+    for (var i = 0; i < profiles.length; i++) if (profiles[i].id === id) return profiles[i];
+    return null;
+  }
+
+  function save() {
+    try { localStorage.setItem(PKEY, JSON.stringify(profiles)); } catch (e) {}
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(PKEY); } catch (e) {}
+    if (raw === null) {
+      /* 首次：从 v2 的 ga_admin_server_url 迁移 */
+      var old = null;
+      try { old = localStorage.getItem(OLD_KEY); } catch (e) {}
+      profiles = [];
+      if (old && String(old).trim()) {
+        var v = String(old).trim().replace(/\/+$/, '');
+        profiles.push({ id: newId(), name: hostnameOf(v), url: v, url2: '', token: '', isDefault: true });
+      }
+      save();
+      try { localStorage.removeItem(OLD_KEY); } catch (e) {}
+    } else {
+      var parsed = null;
+      try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+      profiles = Array.isArray(parsed) ? parsed.filter(function (p) { return p && p.id && p.url; }).map(function (p) {
+        var u1 = String(p.url).trim().replace(/\/+$/, '');
+        var u2 = String(p.url2 == null ? '' : p.url2).trim().replace(/\/+$/, '');
+        if (u2 === u1) u2 = '';
+        return {
+          id: String(p.id),
+          name: String(p.name || hostnameOf(u1)),
+          url: u1,
+          url2: u2,
+          token: String(p.token || ''),
+          isDefault: !!p.isDefault
+        };
+      }) : [];
+      try { if (localStorage.getItem(OLD_KEY) !== null) localStorage.removeItem(OLD_KEY); } catch (e) {}
+    }
+  }
+
+  function sorted() {
+    return profiles.slice().sort(function (a, b) {
+      return (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0);
+    });
+  }
+
+  function statusLabel(s) {
+    if (s === 'online') return '在线';
+    if (s === 'offline') return '离线';
+    if (s === 'checking') return '检测中…';
+    return '未检测';
+  }
+
+  /* ---------------- 双地址测速择优 ---------------- */
+
+  /* statusMap[url] 统一成 { status, ms }；兼容旧的字符串格式（无 ms） */
+  function urlInfo(u) {
+    var v = statusMap[u];
+    if (typeof v === 'string') return { status: v, ms: -1 };
+    if (v && typeof v === 'object') {
+      var st = v.status === 'online' ? 'online' : (v.status === 'offline' ? 'offline' : (v.status === 'checking' ? 'checking' : 'unknown'));
+      var ms = (typeof v.ms === 'number' && v.ms >= 0) ? v.ms : -1;
+      return { status: st, ms: ms };
+    }
+    return { status: 'unknown', ms: -1 };
+  }
+
+  function urlsOf(p) {
+    var out = [p.url];
+    if (p.url2 && p.url2 !== p.url) out.push(p.url2);
+    return out;
+  }
+
+  /* 在所有可达地址里选延迟最低的；都不可达返回 null */
+  function bestUrl(p) {
+    var best = null, bestMs = Infinity;
+    urlsOf(p).forEach(function (u) {
+      var s = urlInfo(u);
+      if (s.status !== 'online') return;
+      var ms = s.ms >= 0 ? s.ms : 0;
+      if (ms < bestMs) { bestMs = ms; best = u; }
+    });
+    return best;
+  }
+
+  function allOffline(p) {
+    return urlsOf(p).every(function (u) { return urlInfo(u).status === 'offline'; });
+  }
+
+  /* 进入电脑 / 取工作区用的当前地址：优先最快可达；都不可达或未探测时退回主地址 */
+  function pickUrl(p) {
+    return bestUrl(p) || p.url;
+  }
+
+  function profileStatus(p) {
+    var arr = urlsOf(p).map(urlInfo);
+    var minMs = null;
+    var anyOnline = false, anyChecking = false, allOff = true;
+    arr.forEach(function (s) {
+      if (s.status === 'online') {
+        anyOnline = true;
+        if (s.ms >= 0 && (minMs === null || s.ms < minMs)) minMs = s.ms;
+      }
+      if (s.status === 'checking') anyChecking = true;
+      if (s.status !== 'offline') allOff = false;
+    });
+    if (anyOnline) return { st: 'online', ms: minMs };
+    if (anyChecking) return { st: 'checking', ms: null };
+    if (allOff) return { st: 'offline', ms: null };
+    return { st: 'unknown', ms: null };
+  }
+
+  function addrLine(role, u, isBest) {
+    var s = urlInfo(u);
+    var lat = (s.status === 'online' && s.ms >= 0) ? (s.ms + 'ms') : '';
+    return '<div class="addr-line' + (isBest ? ' active' : '') + '">' +
+      '<span class="tag">' + role + '</span>' +
+      '<span class="aurl">' + esc(u) + '</span>' +
+      '<span class="status st-' + s.status + '"><i class="dot"></i>' + statusLabel(s.status) + '</span>' +
+      (lat ? '<span class="alat">' + lat + '</span>' : '') +
+      (isBest ? '<span class="best">较快</span>' : '') +
+      '<button type="button" class="btn-enter-line" data-act="enter-line" data-url="' + esc(u) + '">进此线</button>' +
+    '</div>';
+  }
+
+  /* 展开后的子节点（工作区/项目） */
+  function projectsHtml(ps) {
+    if (!ps || ps.status === 'loading') return '<div class="tip">加载中…</div>';
+    if (ps.status === 'err') return '<div class="tip err">无法获取工作区（口令错误或离线）</div>';
+    var html = '';
+    var arr = ps.projects || [];
+    if (arr.length) {
+      html += arr.map(function (it) {
+        var nm = it && (it.name || it.id) ? String(it.name || it.id) : '';
+        return '<div class="child" data-act="proj"><span class="ico">📁</span><span class="cname">' + esc(nm) + '</span><span class="go">打开 ›</span></div>';
+      }).join('');
+    } else {
+      html += '<div class="tip">（这台电脑暂无项目）</div>';
+    }
+    if (ps.ungrouped) {
+      html += '<div class="child" data-act="ungrouped"><span class="ico">📄</span><span class="cname">未分组</span><span class="go">打开 ›</span></div>';
+    }
+    return html;
+  }
+
+  function render() {
+    var list = el('list');
+    var items = sorted();
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">还没有保存任何电脑。<br>点右上角「+ 添加电脑」添加第一台。</div>';
+      return;
+    }
+    list.innerHTML = items.map(function (p) {
+      var ps = profileStatus(p);
+      var st = ps.st;
+      var best = bestUrl(p);
+      var u2 = (p.url2 && p.url2 !== p.url) ? p.url2 : '';
+      var pillText = statusLabel(st);
+      if (st === 'online' && ps.ms != null) pillText = '在线 ' + ps.ms + 'ms';
+      var addrHtml = u2
+        ? '<div class="addrs">' + addrLine('主', p.url, best === p.url) + addrLine('备', u2, best === u2) + '</div>'
+        : '<div class="url">' + esc(p.url) + '</div>';
+      var open = !!expanded[p.id];
+      return '' +
+        '<div class="node" data-id="' + esc(p.id) + '">' +
+          '<div class="node-row" data-act="toggle">' +
+            '<span class="arrow">' + (open ? '▼' : '▶') + '</span>' +
+            '<div class="node-main">' +
+              '<div class="name-line">' +
+                (p.isDefault ? '<span class="star" title="默认">★</span>' : '') +
+                '<span class="name">' + esc(p.name) + '</span>' +
+                (p.isDefault ? '<span class="badge-default">默认</span>' : '') +
+              '</div>' +
+              addrHtml +
+            '</div>' +
+            '<span class="status st-' + st + '"><i class="dot"></i>' + esc(pillText) + '</span>' +
+            '<button type="button" class="btn btn-primary btn-xs" data-act="open">进入</button>' +
+          '</div>' +
+          '<div class="node-actions">' +
+            (p.isDefault ? '' : '<button type="button" class="btn btn-xs" data-act="default">设为默认</button>') +
+            '<button type="button" class="btn btn-xs" data-act="edit">编辑</button>' +
+            '<button type="button" class="btn btn-xs btn-danger" data-act="delete">删除</button>' +
+          '</div>' +
+          (open ? '<div class="children">' + projectsHtml(projState[p.id]) + '</div>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function showToast(msg) {
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------------- 打开 profile ---------------- */
+
+  function openProfile(p) {
+    if (!p) return;
+    if (window.GAHub && typeof window.GAHub.open === 'function') {
+      try {
+        var target = bestUrl(p);
+        if (!target) {
+          if (allOffline(p)) { showToast('两条地址都不可达，请检查网络后刷新'); return; }
+          target = p.url;
+        }
+        window.GAHub.open(target, p.token || '');
+      } catch (e) {
+        showToast('无法打开：' + (e && e.message ? e.message : '未知错误'));
+      }
+    } else {
+      showToast('当前环境没有原生接口，请在 APP 内使用');
+    }
+  }
+
+  /* 手动指定通道进入：不因 checking/offline 拦截；offline 时先 toast 再照常尝试 */
+  function openSpecific(p, url) {
+    if (!p) return;
+    if (!url) { showToast('该线路地址为空'); return; }
+    var st = urlInfo(url).status;
+    if (st === 'offline') showToast('正在尝试连接该通道…');
+    GAHub.open(url, p.token || '');
+  }
+
+  /* ---------------- 在线探测 ---------------- */
+
+  /* 原生回调约定：window.__gaHealthResult(json 或 JSON 字符串)，
+     新格式 {"https://a.ts.net":{"status":"online","ms":123},"https://b.ts.net":{"status":"offline","ms":-1}}
+     兼容旧格式 {"https://a.ts.net":"online"}（无延迟） */
+  window.__gaHealthResult = function (payload) {
+    var map = payload;
+    if (typeof map === 'string') {
+      try { map = JSON.parse(map); } catch (e) { return; }
+    }
+    if (!map || typeof map !== 'object') return;
+    Object.keys(map).forEach(function (u) {
+      var v = map[u];
+      if (typeof v === 'string') {
+        statusMap[u] = { status: v === 'online' ? 'online' : 'offline', ms: -1 };
+      } else if (v && typeof v === 'object') {
+        statusMap[u] = {
+          status: v.status === 'online' ? 'online' : 'offline',
+          ms: (typeof v.ms === 'number' && v.ms >= 0) ? v.ms : -1
+        };
+      }
+    });
+    if (probeTimer) { clearTimeout(probeTimer); probeTimer = null; }
+    /* 测速结果可能改变最快线路：已展开且工作区取自旧地址时，按新线路重新拉取 */
+    if (hasExpanded()) {
+      var stale = profiles.some(function (p) {
+        return expanded[p.id] && projKey[p.id] && projKey[p.id] !== pickUrl(p);
+      });
+      if (stale) { fetchAllProjects(); return; }
+    }
+    render();
+  };
+
+  function probeAll() {
+    var urls = [];
+    profiles.forEach(function (p) {
+      urlsOf(p).forEach(function (u) { if (urls.indexOf(u) < 0) urls.push(u); });
+    });
+    if (!urls.length) { render(); return; }
+    if (!(window.GAHealth && typeof window.GAHealth.probeAsync === 'function')) {
+      urls.forEach(function (u) { statusMap[u] = { status: 'unknown', ms: -1 }; });
+      render();
+      return;
+    }
+    urls.forEach(function (u) { statusMap[u] = { status: 'checking', ms: -1 }; });
+    render();
+    if (probeTimer) clearTimeout(probeTimer);
+    probeTimer = setTimeout(function () {
+      probeTimer = null;
+      urls.forEach(function (u) { if (urlInfo(u).status === 'checking') statusMap[u] = { status: 'offline', ms: -1 }; });
+      render();
+    }, PROBE_FALLBACK_MS);
+    try {
+      window.GAHealth.probeAsync(JSON.stringify(urls));
+    } catch (e) {
+      urls.forEach(function (u) { statusMap[u] = { status: 'offline', ms: -1 }; });
+      if (probeTimer) { clearTimeout(probeTimer); probeTimer = null; }
+      render();
+    }
+  }
+
+  /* ---------------- 工作区/项目（GAProjects） ---------------- */
+
+  /* 原生回调约定：window.__gaProjectsResult(json 或 JSON 字符串)，形如
+     {"https://a.ts.net":{"ok":true,"projects":[{"id":"..","name":".."}],"ungrouped":true}} */
+  window.__gaProjectsResult = function (payload) {
+    var map = payload;
+    if (typeof map === 'string') {
+      try { map = JSON.parse(map); } catch (e) { return; }
+    }
+    if (!map || typeof map !== 'object') return;
+    if (projTimer) { clearTimeout(projTimer); projTimer = null; }
+    Object.keys(map).forEach(function (u) {
+      var r = map[u];
+      var st;
+      if (r && r.ok) {
+        st = {
+          status: 'ok',
+          projects: Array.isArray(r.projects) ? r.projects : [],
+          ungrouped: !!r.ungrouped
+        };
+      } else {
+        st = { status: 'err', error: r && r.error ? String(r.error) : 'unknown' };
+      }
+      profiles.forEach(function (p) {
+        if (projKey[p.id] === u && projState[p.id] && projState[p.id].status === 'loading') {
+          projState[p.id] = st;
+        }
+      });
+    });
+    /* 没回来的（例如被 native 上限截掉）按失败处理，避免一直「加载中…」 */
+    profiles.forEach(function (p) {
+      if (projState[p.id] && projState[p.id].status === 'loading') {
+        projState[p.id] = { status: 'err', error: 'timeout' };
+      }
+    });
+    render();
+  };
+
+  function hasExpanded() {
+    return Object.keys(expanded).some(function (k) { return !!expanded[k]; });
+  }
+
+  function fetchAllProjects() {
+    if (!profiles.length) { render(); return; }
+    if (!(window.GAProjects && typeof window.GAProjects.fetchAsync === 'function')) {
+      profiles.forEach(function (p) { projState[p.id] = { status: 'err', error: 'no_bridge' }; });
+      render();
+      return;
+    }
+    var payload = [];
+    profiles.forEach(function (p) {
+      var u = pickUrl(p);
+      projKey[p.id] = u;
+      projState[p.id] = { status: 'loading' };
+      var exists = payload.some(function (x) { return x.url === u; });
+      if (!exists) payload.push({ url: u, token: p.token || '' });
+    });
+    if (projTimer) clearTimeout(projTimer);
+    projTimer = setTimeout(function () {
+      projTimer = null;
+      profiles.forEach(function (p) {
+        if (projState[p.id] && projState[p.id].status === 'loading') {
+          projState[p.id] = { status: 'err', error: 'timeout' };
+        }
+      });
+      render();
+    }, PROJECTS_FALLBACK_MS);
+    render();
+    try {
+      window.GAProjects.fetchAsync(JSON.stringify(payload));
+    } catch (e) {
+      profiles.forEach(function (p) {
+        if (projState[p.id] && projState[p.id].status === 'loading') {
+          projState[p.id] = { status: 'err', error: 'call_failed' };
+        }
+      });
+      if (projTimer) { clearTimeout(projTimer); projTimer = null; }
+      render();
+    }
+  }
+
+  /* ---------------- 表单 ---------------- */
+
+  function resetDeleteBtn() {
+    delArmed = false;
+    if (delArmTimer) { clearTimeout(delArmTimer); delArmTimer = null; }
+    var b = el('f-del');
+    b.textContent = '删除这台电脑';
+    b.classList.remove('armed');
+  }
+
+  function armDelete() {
+    delArmed = true;
+    el('f-del').textContent = '再点一次确认删除';
+    el('f-del').classList.add('armed');
+    delArmTimer = setTimeout(resetDeleteBtn, 3500);
+  }
+
+  function openForm(p) {
+    editingId = p ? p.id : null;
+    resetDeleteBtn();
+    el('form-title').textContent = p ? '编辑电脑' : '添加电脑';
+    el('f-name').value = p ? p.name : '';
+    el('f-url').value = p ? p.url : '';
+    el('f-url2').value = p ? (p.url2 || '') : '';
+    el('f-token').value = p ? (p.token || '') : '';
+    el('f-default').checked = p ? !!p.isDefault : (profiles.length === 0);
+    el('f-del').hidden = !p;
+    el('f-err').textContent = '';
+    el('overlay').hidden = false;
+  }
+
+  function closeForm() {
+    editingId = null;
+    resetDeleteBtn();
+    el('overlay').hidden = true;
+    el('pform').reset();
+    el('f-err').textContent = '';
+  }
+
+  function ensureDefault() {
+    if (!profiles.length) return;
+    if (profiles.some(function (p) { return p.isDefault; })) return;
+    profiles[0].isDefault = true;
+  }
+
+  function afterDataChange() {
+    projState = {};
+    projKey = {};
+    probeAll();
+    if (hasExpanded()) fetchAllProjects();
+    else render();
+  }
+
+  el('pform').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = el('f-name').value.trim();
+    var urlRes = normalizeUrl(el('f-url').value);
+    var url2Raw = el('f-url2').value.trim();
+    var url2Res = { ok: true, url: '' };
+    if (url2Raw) url2Res = normalizeUrl(url2Raw, '备用地址');
+    var token = el('f-token').value.trim();
+    var isDef = el('f-default').checked;
+    var err = el('f-err');
+    if (!name) { err.textContent = '请输入名称'; el('f-name').focus(); return; }
+    if (!urlRes.ok) { err.textContent = urlRes.msg; el('f-url').focus(); return; }
+    if (!url2Res.ok) { err.textContent = url2Res.msg; el('f-url2').focus(); return; }
+    if (url2Res.url && url2Res.url === urlRes.url) { err.textContent = '备用地址不能和主地址相同'; el('f-url2').focus(); return; }
+    var usedUrls = [];
+    profiles.forEach(function (p) {
+      if (p.id === editingId) return;
+      urlsOf(p).forEach(function (u) { usedUrls.push(u); });
+    });
+    if (usedUrls.indexOf(urlRes.url) >= 0) { err.textContent = '这个服务器地址已经存在了'; return; }
+    if (url2Res.url && usedUrls.indexOf(url2Res.url) >= 0) { err.textContent = '这个备用地址已经存在了'; el('f-url2').focus(); return; }
+    if (isDef) profiles.forEach(function (p) { p.isDefault = false; });
+    if (editingId) {
+      var cur = findBy(editingId);
+      if (!cur) { closeForm(); return; }
+      cur.name = name;
+      cur.url = urlRes.url;
+      cur.url2 = url2Res.url;
+      cur.token = token;
+      cur.isDefault = isDef;
+    } else {
+      profiles.push({ id: newId(), name: name, url: urlRes.url, url2: url2Res.url, token: token, isDefault: isDef });
+    }
+    if (!profiles.some(function (p) { return p.isDefault; })) {
+      var firstOther = null;
+      for (var i = 0; i < profiles.length; i++) {
+        if (!editingId || profiles[i].id !== editingId) { firstOther = profiles[i]; break; }
+      }
+      if (firstOther) firstOther.isDefault = true;
+      else profiles[0].isDefault = true;
+    }
+    save();
+    closeForm();
+    afterDataChange();
+  });
+
+  el('f-cancel').addEventListener('click', closeForm);
+  el('overlay').addEventListener('click', function (ev) {
+    if (ev.target === el('overlay')) closeForm();
+  });
+
+  el('f-del').addEventListener('click', function () {
+    if (!editingId) return;
+    if (!delArmed) { armDelete(); return; }
+    var id = editingId;
+    profiles = profiles.filter(function (x) { return x.id !== id; });
+    delete expanded[id];
+    ensureDefault();
+    save();
+    closeForm();
+    afterDataChange();
+  });
+
+  /* ---------------- 树交互 ---------------- */
+
+  function setDefault(id) {
+    profiles.forEach(function (p) { p.isDefault = (p.id === id); });
+    save();
+    render();
+  }
+
+  el('list').addEventListener('click', function (ev) {
+    var t = ev.target;
+    var node = t && t.closest ? t.closest('.node') : null;
+    if (!node) return;
+    var id = node.getAttribute('data-id');
+    var p = findBy(id);
+    if (!p) return;
+    var btn = t.closest('[data-act]');
+    var act = btn ? btn.getAttribute('data-act') : 'toggle';
+    if (act === 'enter-line') {
+      if (ev.stopPropagation) ev.stopPropagation();
+      openSpecific(p, btn.getAttribute('data-url') || '');
+      return;
+    }
+    if (act === 'open' || act === 'proj' || act === 'ungrouped') {
+      openProfile(p);
+      return;
+    }
+    if (act === 'default') { setDefault(id); return; }
+    if (act === 'edit') { openForm(p); return; }
+    if (act === 'delete') { openForm(p); armDelete(); return; }
+    /* 整行点击：展开 / 收起 */
+    if (expanded[id]) {
+      expanded[id] = false;
+      render();
+      return;
+    }
+    expanded[id] = true;
+    var ps = projState[p.id];
+    if (!ps || ps.status === 'err') {
+      fetchAllProjects();
+    } else {
+      render();
+    }
+  });
+
+  el('add-btn').addEventListener('click', function () { openForm(null); });
+  el('refresh').addEventListener('click', function () {
+    probeAll();
+    if (hasExpanded()) fetchAllProjects();
+  });
+
+  /* ---------------- 启动 ---------------- */
+
+  load();
+  render();
+  probeAll();
+})();
+</script>
+</body>
+</html>

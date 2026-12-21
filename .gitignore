@@ -1,0 +1,14 @@
+node_modules/
+toolchain/
+.gradle/
+build/
+*.log
+.mobile_token
+*.token
+.env*
+__pycache__/
+.DS_Store
+Thumbs.db
+local.properties
+*.apk
+*.zip

@@ -1,0 +1,12 @@
+{
+	"appId": "com.gaagent.gadmin",
+	"appName": "GA Admin",
+	"webDir": "shell",
+	"server": {
+		"androidScheme": "https",
+		"cleartext": true,
+		"allowNavigation": [
+			"*"
+		]
+	}
+}

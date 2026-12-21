@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "GA Admin 手机版安装配置",
+    "verified_at": "2026-12-17",
+    "updated_at": "2026-12-19",
+    "platform": "windows-pc + android",
+    "source": "tutorial/index.html#agent-steps",
+    "facts": {
+      "mobile_service_port": 51775,
+      "mobile_service_dir": "<YOUR_GA_DIR>/ga-admin-mobile-pwa/server",
+      "start_script": "run_mobile_token.bat",
+      "stop_script": "stop_mobile.bat",
+      "token_file": "server/.mobile_token (first line = password)",
+      "upstream": "127.0.0.1:51772 (ga-admin)",
+      "healthz": "http://127.0.0.1:51775/healthz",
+      "tailscale_cli": "C:/Program Files/Tailscale/tailscale.exe",
+      "funnel_cmd": "tailscale funnel --bg 51775",
+      "funnel_url_pattern": "https://your-device.your-tailnet.ts.net",
+      "zeronews_type": "official hosted edge node (not self-hosted cloud server)",
+      "zeronews_workdir": "%USERPROFILE%/zeronews",
+      "zeronews_admin_port": 37271,
+      "zeronews_task_name": "\\ZeroNewsClient",
+      "zeronews_url_pattern": "https://your-tunnel.zeronews.cc",
+      "zeronews_free_quota": "1 tunnel, 1 client, 1 domain, 1Mbps, 1GB/month, concurrency 5, logs 3d",
+      "self_hosted_stack": "FRP (frpc/frps) + lightweight VPS + Caddy auto HTTPS",
+      "self_hosted_url_pattern": "https://ga.example.com",
+      "self_hosted_ports": "VPS 80/443 (Caddy), 7000 (frps control); vhostHTTPPort 8080 bound to 127.0.0.1 only",
+      "self_hosted_cost_ref": "VPS ~60-200 CNY/year (3-6Mbps typical); ICP filing needed for mainland domain 80/443, or HK/SG VPS",
+      "apk": "GA-Admin-debug.apk",
+      "apk_pkg": "com.gaagent.gadmin",
+      "apk_min_sdk": 26,
+      "cleartext": false,
+      "apk_ui": "树状「我的电脑」列表（工作区/项目展开，ga_profiles 本地存储）"
+    }
+  },
+  "steps": [
+    {
+      "id": "s3-token",
+      "section": "3.1",
+      "title": "设置手机口令",
+      "platform": "windows",
+      "actions": ["确保 server/.mobile_token 存在且第一行为随机口令（勿回显口令内容）"],
+      "commands": ["Test-Path \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\.mobile_token\""],
+      "expected": "返回 True 且文件第一行非空",
+      "verify": "token file exists and non-empty first line"
+    },
+    {
+      "id": "s3-start",
+      "section": "3.2",
+      "title": "启动 51775 移动服务",
+      "platform": "windows",
+      "actions": ["运行 server/run_mobile_token.bat（保持窗口）"],
+      "commands": ["Start-Process \"<YOUR_GA_DIR>\\ga-admin-mobile-pwa\\server\\run_mobile_token.bat\""],
+      "expected": "服务启动，日志写入 mobile_run.log",
+      "verify": "port 51775 LISTENING"
+    },
+    {
+      "id": "s3-health",
+      "section": "3.3",
+      "title": "本机健康检查",
+      "platform": "windows",
+      "actions": [],
+      "commands": ["curl http://127.0.0.1:51775/healthz"],
+      "expected": "ok:true, auth_enabled:true, upstream_ok:true",
+      "verify": "JSON fields ok==true && auth_enabled==true && upstream_ok==true"
+    },
+    {
+      "id": "s4a-funnel",
+      "section": "4.1",
+      "title": "方案 A：开启 Tailscale Funnel",
+      "platform": "windows",
+      "actions": ["Tailscale 已登录，后台已开 MagicDNS 与 HTTPS Certificates"],
+      "commands": ["tailscale funnel --bg 51775", "tailscale funnel status"],
+      "expected": "输出 https://your-device.your-tailnet.ts.net，status 显示 proxy http://127.0.0.1:51775",
+      "verify": "funnel status contains ts.net url"
+    },
+    {
+      "id": "s4b-zeronews",
+      "section": "4.2",
+      "title": "方案 B：ZeroNews 托管穿透与本机客户端守护",
+      "platform": "windows",
+      "actions": [
+        "确认了解 ZeroNews 使用官方托管边缘节点（非自建云端服务器），免费档限制 1 隧道/1 客户端/1 域名/1Mbps/1GB 月流量/并发 5",
+        "下载官方 zeronews.exe 放至 %USERPROFILE%\\zeronews 并执行 login 浏览器授权绑定（记录 <YOUR_CLIENT_ID>）",
+        "创建 HTTPS 隧道映射 127.0.0.1:51775，获取公网地址 https://your-tunnel.zeronews.cc",
+        "无管理员权限时创建 zn_guard.ps1（探测 127.0.0.1:37271）并注册计划任务 \\ZeroNewsClient（InteractiveToken，登录+每5分钟周期触发）；如需开机服务则管理员执行 zeronews service install"
+      ],
+      "commands": [
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" login",
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" add https --local_ip=127.0.0.1 --port=51775 --json",
+        "\"%USERPROFILE%\\zeronews\\zeronews.exe\" status --json",
+        "schtasks /create /tn ZeroNewsClient /xml \"%USERPROFILE%\\zeronews\\ZeroNewsClient.xml\" /f"
+      ],
+      "expected": "status 显示 login:true, connected:true, endpoint_count:1，37271 端口监听",
+      "verify": "port 37271 LISTENING && zeronews status connected==true"
+    },
+    {
+      "id": "s4c-frp-vps-caddy",
+      "section": "4.3",
+      "title": "方案 C：自建云端服务器（FRP + 轻量 VPS + Caddy 自动 HTTPS）",
+      "platform": "linux-vps + windows",
+      "actions": [
+        "准备轻量 VPS（约 60-200 元/年，3-6Mbps 常见；未备案域名选港/新区域 VPS）并将 ga.example.com A 记录指向 <VPS_PUBLIC_IP>",
+        "VPS 安装 frps（systemd 保活，开放 7000，vhostHTTPPort 8080 仅绑 127.0.0.1，配置强随机 auth.token）与 Caddy（开放 80/443，Caddyfile 反代至 127.0.0.1:8080 自动申请 TLS 证书）",
+        "本机 Windows 配置 frpc.toml 映射 127.0.0.1:51775 到 customDomains=[\"ga.example.com\"]，用 Windows 服务或计划任务保活",
+        "保留本机 .mobile_token 口令门禁"
+      ],
+      "commands": [
+        "frpc.exe -c frpc.toml",
+        "curl https://ga.example.com/healthz"
+      ],
+      "expected": "Caddy TLS 证书有效，HTTPS 请求返回 HTTP 200 且 ok:true",
+      "verify": "HTTPS 200 && valid TLS && body contains \"ok\":true"
+    },
+    {
+      "id": "s4-public",
+      "section": "4.4",
+      "title": "公网可达验证",
+      "platform": "any",
+      "actions": ["按所选方案验证对应 HTTPS 地址的 /healthz"],
+      "commands": [
+        "curl https://your-device.your-tailnet.ts.net/healthz",
+        "curl https://your-tunnel.zeronews.cc/healthz",
+        "curl https://ga.example.com/healthz"
+      ],
+      "expected": "所选方案返回 HTTP 200 且 ok:true",
+      "verify": "HTTP 200 && body contains \"ok\":true"
+    },
+    {
+      "id": "s5-install",
+      "section": "5.2",
+      "title": "手机安装 APK",
+      "platform": "android",
+      "actions": ["传输 GA-Admin-debug.apk 到手机并安装，允许未知来源"],
+      "commands": [],
+      "expected": "安装成功，APP 可启动",
+      "verify": "package com.gaagent.gadmin installed"
+    },
+    {
+      "id": "s6-profile",
+      "section": "6.1",
+      "title": "APP 添加电脑 profile",
+      "platform": "android",
+      "actions": [
+        "打开 APP →「我的电脑」列表页 → 点「+ 添加电脑」",
+        "填名称 / 所选方案的 https 地址 / 手机口令（可留空）/ 设为默认",
+        "点「保存」"
+      ],
+      "commands": [],
+      "expected": "profile 出现在列表且显示在线",
+      "verify": "profile online status == online"
+    },
+    {
+      "id": "s7-final",
+      "section": "7",
+      "title": "最终验证",
+      "platform": "android",
+      "actions": ["点电脑行「进入」按钮（或展开行后点某个工作区/「未分组」）"],
+      "commands": [],
+      "expected": "自动登录进入 GA admin 界面",
+      "verify": "admin UI loaded without token prompt"
+    }
+  ]
+}

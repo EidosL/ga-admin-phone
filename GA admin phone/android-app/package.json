@@ -1,0 +1,11 @@
+{
+  "name": "ga-admin-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GA Admin Capacitor remote shell",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

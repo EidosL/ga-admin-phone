@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA Admin 手机端 · 温润低饱和配色概念对比</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --studio-bg: #EDEAE3;
+    --studio-surface: #F7F5F0;
+    --studio-surface-2: #E4DFD5;
+    --studio-border: rgba(42, 38, 32, 0.11);
+    --studio-text: #25221E;
+    --studio-muted: #686259;
+    --studio-accent: #5A534A;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+
+  /* 顶部工作室页头与控制栏 */
+  .studio-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 18px;
+  }
+
+  .studio-title-group h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--studio-text);
+    line-height: 1.3;
+  }
+
+  .studio-title-group p {
+    font-size: 13.5px;
+    color: var(--studio-muted);
+    margin-top: 3px;
+  }
+
+  .kbd-hint {
+    font-size: 12px;
+    color: var(--studio-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .kbd-hint kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    color: var(--studio-text);
+  }
+
+  .control-bar {
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .theme-btn {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--studio-text);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .theme-btn:hover {
+    background: rgba(42, 38, 32, 0.035);
+  }
+
+  .theme-btn.active {
+    background: #FFFFFF;
+    border-color: var(--btn-accent, #4A443C);
+    box-shadow: 0 0 0 1px var(--btn-accent, #4A443C);
+  }
+
+  .theme-btn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .theme-code {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .theme-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .theme-sub {
+    font-size: 12px;
+    color: var(--studio-muted);
+    line-height: 1.35;
+  }
+
+  .control-row-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding-top: 10px;
+    border-top: 1px solid var(--studio-border);
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .control-label {
+    font-size: 12.5px;
+    color: var(--studio-muted);
+    font-weight: 500;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--studio-surface-2);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--studio-muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .seg-btn:hover {
+    color: var(--studio-text);
+  }
+
+  .seg-btn.active {
+    background: #FFFFFF;
+    color: var(--studio-text);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* 方案简介条 */
+  .theme-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 18px;
+    padding: 0 2px;
+  }
+
+  .theme-banner-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--studio-text);
+  }
+
+  .theme-banner-en {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-left: 8px;
+    font-weight: 400;
+  }
+
+  .theme-banner-note {
+    font-size: 13px;
+    color: var(--studio-muted);
+  }
+
+  /* 手机模拟画框舞台 */
+  .phones-stage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  .phone-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phone-column.hidden {
+    display: none;
+  }
+
+  .phone-caption {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--studio-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .caption-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    color: var(--studio-text);
+  }
+
+  /* 390px 宽手机外框 */
+  .phone-frame {
+    width: 390px;
+    height: 760px;
+    border-radius: 40px;
+    padding: 10px;
+    background: #23211E;
+    box-shadow:
+      0 18px 42px rgba(24, 20, 16, 0.16),
+      0 2px 8px rgba(24, 20, 16, 0.10),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 31px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--p-bg);
+    color: var(--p-text);
+    transition: background-color 0.22s ease, color 0.22s ease;
+    position: relative;
+  }
+
+  /* 状态栏（极简） */
+  .phone-statusbar {
+    height: 28px;
+    padding: 8px 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--p-muted);
+    flex-shrink: 0;
+  }
+
+  .status-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* 手机顶栏 */
+  .phone-topbar {
+    height: 54px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--p-border);
+    flex-shrink: 0;
+    background-color: var(--p-bg);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .topbar-left, .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--p-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .icon-btn:hover {
+    background-color: var(--p-surface2);
+  }
+
+  .topbar-center {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--p-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .topbar-sub {
+    font-size: 11.5px;
+    line-height: 1.25;
+    color: var(--p-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+  }
+
+  .conn-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--p-primary);
+    flex-shrink: 0;
+  }
+
+  /* 对话区 */
+  .chat-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+  }
+
+  .chat-time {
+    align-self: center;
+    font-size: 11.5px;
+    color: var(--p-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+  }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .msg-row.user {
+    align-items: flex-end;
+  }
+
+  .msg-row.assistant {
+    align-items: flex-start;
+  }
+
+  .user-bubble {
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 18px 18px 5px 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    background-color: var(--p-user-bubble);
+    color: var(--p-user-bubble-text);
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    word-break: break-word;
+  }
+
+  .phone-screen[data-bubble-style="soft"] .user-bubble {
+    background-color: var(--p-user-soft-bg);
+    color: var(--p-text);
+    border-color: var(--p-user-soft-border);
+  }
+
+  .assistant-bubble {
+    width: 100%;
+    padding: 13px 14px;
+    border-radius: 16px 16px 16px 5px;
+    background-color: var(--p-surface);
+    color: var(--p-text);
+    border: 1px solid var(--p-border);
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  }
+
+  .assistant-bubble h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--p-text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .assistant-bubble p {
+    margin-bottom: 8px;
+  }
+
+  .assistant-bubble p:last-child {
+    margin-bottom: 0;
+  }
+
+  .assistant-bubble ul {
+    padding-left: 18px;
+    margin: 6px 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .assistant-bubble li::marker {
+    color: var(--p-primary);
+  }
+
+  .inline-code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background-color: var(--p-surface2);
+    color: var(--p-text);
+    border: 1px solid var(--p-border);
+  }
+
+  .code-block {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background-color: var(--p-surface2);
+    border: 1px solid var(--p-border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--p-text);
+    overflow-x: auto;
+    white-space: pre;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-block .code-dim {
+    color: var(--p-muted);
+  }
+
+  .code-block .code-accent {
+    color: var(--p-primary);
+    font-weight: 600;
+  }
+
+  /* 极简状态提示条 */
+  .status-strip {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--p-surface2);
+    border: 1px solid var(--p-border);
+    font-size: 12px;
+    color: var(--p-muted);
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  }
+
+  .status-strip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--p-primary);
+    flex-shrink: 0;
+  }
+
+  /* 悬浮输入胶囊 */
+  .composer-wrap {
+    padding: 6px 12px 8px;
+    background-color: var(--p-bg);
+    flex-shrink: 0;
+    transition: background-color 0.22s ease;
+  }
+
+  .composer-capsule {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 7px 7px 7px 14px;
+    border-radius: 22px;
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .composer-capsule:focus-within {
+    border-color: var(--p-primary);
+  }
+
+  .composer-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    color: var(--p-text);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.45;
+    min-height: 24px;
+    max-height: 72px;
+    padding: 4px 0;
+  }
+
+  .composer-input::placeholder {
+    color: var(--p-muted);
+  }
+
+  .send-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--p-primary);
+    color: var(--p-primary-fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, opacity 0.16s ease;
+  }
+
+  .send-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* 底部 5-Tab 导航栏：完全透明无灰底 */
+  .tabbar {
+    height: 58px;
+    padding: 0 6px 6px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: transparent;
+    border-top: 1px solid var(--p-border);
+    flex-shrink: 0;
+  }
+
+  .tab-item {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--p-muted);
+    font-family: var(--font-sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+    padding-top: 4px;
+    transition: color 0.16s ease;
+  }
+
+  .tab-item:hover {
+    color: var(--p-text);
+  }
+
+  .tab-item.active {
+    color: var(--p-primary);
+  }
+
+  .tab-item.active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--p-primary);
+  }
+
+  .tab-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  /* 下方色板与 WCAG 对比度卡片 */
+  .palette-section {
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .palette-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+
+  .palette-head h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--studio-text);
+  }
+
+  .palette-head-sub {
+    font-size: 12.5px;
+    color: var(--studio-muted);
+  }
+
+  .palette-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mode-card {
+    background: #FFFFFF;
+    border: 1px solid var(--studio-border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mode-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--studio-text);
+  }
+
+  .mode-badge {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--studio-bg);
+    color: var(--studio-muted);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .swatch-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-surface);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+    text-align: left;
+  }
+
+  .swatch-item:hover {
+    border-color: rgba(42, 38, 32, 0.28);
+    background: #FFFFFF;
+  }
+
+  .swatch-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+  }
+
+  .swatch-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .swatch-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--studio-text);
+    line-height: 1.25;
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--studio-muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wcag-box {
+    border-top: 1px solid var(--studio-border);
+    padding-top: 12px;
+  }
+
+  .wcag-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--studio-muted);
+    margin-bottom: 8px;
+  }
+
+  .wcag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wcag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: var(--studio-surface);
+  }
+
+  .wcag-pair {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .wcag-sample {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 20px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    flex-shrink: 0;
+  }
+
+  .wcag-pair-label {
+    color: var(--studio-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wcag-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .wcag-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  .wcag-badge.aaa {
+    background: #E2EDE6;
+    color: #27533B;
+  }
+
+  .wcag-badge.aa {
+    background: #EAE6D8;
+    color: #544728;
+  }
+
+  .wcag-badge.fail {
+    background: #F4DFDD;
+    color: #7D2A23;
+  }
+
+  .tuning-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--studio-bg);
+    font-size: 12.5px;
+    color: var(--studio-muted);
+    line-height: 1.55;
+  }
+
+  .tuning-note strong {
+    color: var(--studio-text);
+    font-weight: 600;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(10px);
+    background: #24211D;
+    color: #F6F3EC;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 50;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 920px) {
+    .theme-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .palette-modes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .page-wrap {
+      padding: 14px 10px 40px;
+    }
+    .theme-grid {
+      grid-template-columns: 1fr;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+    }
+    .swatch-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <header class="studio-header">
+    <div class="studio-title-group">
+      <h1>GA Admin 手机端 · 配色与风格概念对比</h1>
+      <p>4 套温润、低饱和、耐长时间阅读的双模（浅色暖纸 + 暗色暖炭）候选方案</p>
+    </div>
+    <div class="kbd-hint" aria-label="快捷键提示">
+      <span>快捷键</span>
+      <kbd>1</kbd>–<kbd>4</kbd> 切换方案
+      <kbd>B</kbd> 双屏
+      <kbd>L</kbd> 仅浅色
+      <kbd>D</kbd> 仅暗色
+    </div>
+  </header>
+
+  <section class="control-bar" aria-label="配色与视图控制">
+    <div class="theme-grid" id="themeButtons" role="tablist" aria-label="配色方案"></div>
+    <div class="control-row-bottom">
+      <div class="control-group">
+        <span class="control-label">展示模式</span>
+        <div class="segmented" id="modeSegment" role="group" aria-label="浅暗模式切换">
+          <button type="button" class="seg-btn active" data-mode="dual">双屏对比（浅 + 暗）</button>
+          <button type="button" class="seg-btn" data-mode="light">仅浅色</button>
+          <button type="button" class="seg-btn" data-mode="dark">仅暗色</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">用户气泡风格</span>
+        <div class="segmented" id="bubbleSegment" role="group" aria-label="用户气泡轻重度切换">
+          <button type="button" class="seg-btn active" data-bubble="solid">实心填色</button>
+          <button type="button" class="seg-btn" data-bubble="soft">柔和浅底描边</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="theme-banner" id="themeBanner"></div>
+
+  <main class="phones-stage" id="phonesStage">
+    <div class="phone-column" id="colLight">
+      <div class="phone-caption">
+        <span>浅色模式 · 暖纸阅读</span>
+        <span class="caption-pill" id="lightBgPill">#F5F2EB</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen" id="phoneLight" data-mode="light" data-bubble-style="solid"></div>
+      </div>
+    </div>
+
+    <div class="phone-column" id="colDark">
+      <div class="phone-caption">
+        <span>暗色模式 · 暖炭护眼</span>
+        <span class="caption-pill" id="darkBgPill">#171513</span>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-screen" id="phoneDark" data-mode="dark" data-bubble-style="solid"></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="palette-section" aria-label="色板与对比度核验">
+    <div class="palette-head">
+      <h2 id="paletteTitle">色板与 WCAG 2.1 对比度实算</h2>
+      <span class="palette-head-sub">点击任意色卡可复制色值 · 所有主要文字与按钮对比度均实时计算并达标 ≥ 4.5:1</span>
+    </div>
+    <div class="palette-modes-grid" id="paletteGrid"></div>
+    <div class="tuning-note" id="tuningNote"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const THEMES = [
+    {
+      id: "A",
+      name: "方案 A：温润纸感 · 陶土暖米",
+      shortTag: "陶土暖米 · 温润纸感",
+      en: "Warm Parchment & Terracotta",
+      desc: "像手作棉纸配赤陶釉色，书卷气强、视觉温和，长时间阅读不刺眼。",
+      note: "微调说明：浅色预设主色 #B55D3C 在 #F5F2EB 纸底与白字 #FCFBF7 上实算对比度为 4.09:1 / 4.41:1，已保持同色相微降明度至 #A85334，使按钮与背景对比度分别提升至 5.13:1 / 4.75:1（全项 ≥ 4.5:1）。",
+      light: {
+        bg: "#F5F2EB",
+        surface: "#FCFBF7",
+        surface2: "#EAE4D8",
+        border: "rgba(48,40,30,0.10)",
+        text: "#26231F",
+        muted: "#6E665C",
+        primary: "#A85334",
+        primaryFg: "#FCFBF7",
+        userBubble: "#A85334",
+        userBubbleText: "#FCFBF7",
+        userSoftBg: "rgba(168,83,52,0.10)",
+        userSoftBorder: "rgba(168,83,52,0.34)"
+      },
+      dark: {
+        bg: "#171513",
+        surface: "#201D1A",
+        surface2: "#2A2622",
+        border: "rgba(245,236,224,0.09)",
+        text: "#EDE8E0",
+        muted: "#A39A8E",
+        primary: "#D48462",
+        primaryFg: "#1B1612",
+        userBubble: "#8E4A30",
+        userBubbleText: "#FBF7F2",
+        userSoftBg: "rgba(212,132,98,0.14)",
+        userSoftBorder: "rgba(212,132,98,0.36)"
+      }
+    },
+    {
+      id: "B",
+      name: "方案 B：静谧茶室 · 亚麻鼠尾草",
+      shortTag: "亚麻鼠尾草 · 静谧松弛",
+      en: "Warm Linen & Sage",
+      desc: "亚麻暖灰与低饱和鼠尾草绿的平衡，安静克制，适合高频对话与运维查看。",
+      note: "核验说明：方案 B 浅色与暗色全部预设色值无需改动，实算对比度均已稳定 ≥ 4.93:1。",
+      light: {
+        bg: "#F4F2EC",
+        surface: "#FAF9F5",
+        surface2: "#E8E6DD",
+        border: "rgba(38,44,40,0.10)",
+        text: "#222623",
+        muted: "#626B64",
+        primary: "#4C6E5D",
+        primaryFg: "#FAF9F5",
+        userBubble: "#4C6E5D",
+        userBubbleText: "#FAF9F5",
+        userSoftBg: "rgba(76,110,93,0.10)",
+        userSoftBorder: "rgba(76,110,93,0.32)"
+      },
+      dark: {
+        bg: "#141715",
+        surface: "#1C201D",
+        surface2: "#262B27",
+        border: "rgba(232,238,232,0.09)",
+        text: "#E6EAE4",
+        muted: "#97A299",
+        primary: "#7DA18C",
+        primaryFg: "#141A16",
+        userBubble: "#3B5849",
+        userBubbleText: "#F3F6F2",
+        userSoftBg: "rgba(125,161,140,0.14)",
+        userSoftBorder: "rgba(125,161,140,0.36)"
+      }
+    },
+    {
+      id: "C",
+      name: "方案 C：奶油燕麦 · 莫兰迪墨蓝",
+      shortTag: "莫兰迪墨蓝 · 沉稳专业",
+      en: "Oatmeal & Slate Ink",
+      desc: "燕麦暖底中和蓝调的冷感，以灰调墨蓝保留工具属性与秩序感，最耐看百搭。",
+      note: "核验说明：方案 C 浅色与暗色全部预设色值无需改动，实算对比度均已稳定 ≥ 5.06:1。",
+      light: {
+        bg: "#F6F4EF",
+        surface: "#FDFCFA",
+        surface2: "#ECE8DF",
+        border: "rgba(36,38,44,0.10)",
+        text: "#242529",
+        muted: "#656872",
+        primary: "#49657F",
+        primaryFg: "#FDFCFA",
+        userBubble: "#49657F",
+        userBubbleText: "#FDFCFA",
+        userSoftBg: "rgba(73,101,127,0.10)",
+        userSoftBorder: "rgba(73,101,127,0.32)"
+      },
+      dark: {
+        bg: "#16171A",
+        surface: "#1E2024",
+        surface2: "#282B30",
+        border: "rgba(236,236,232,0.09)",
+        text: "#EAE9E5",
+        muted: "#9B9DA6",
+        primary: "#7C99B5",
+        primaryFg: "#14181D",
+        userBubble: "#395066",
+        userBubbleText: "#F5F6F8",
+        userSoftBg: "rgba(124,153,181,0.14)",
+        userSoftBorder: "rgba(124,153,181,0.36)"
+      }
+    },
+    {
+      id: "D",
+      name: "方案 D：护眼羊皮 · 暖沙琥珀",
+      shortTag: "暖沙琥珀 · 复古护眼",
+      en: "Sandstone & Espresso",
+      desc: "偏暖黄羊皮纸底与深焙咖啡炭暗底，蓝光感最低，夜间与长文阅读格外放松。",
+      note: "微调说明：浅色预设主色 #946632 在 #F3EEE3 羊皮底上实算对比度为 4.32:1（略低于 4.5），已微调明度至 #8E612F，使主色/底色达 4.65:1、气泡文字达 5.03:1（全项 ≥ 4.5:1）。",
+      light: {
+        bg: "#F3EEE3",
+        surface: "#FAF7F0",
+        surface2: "#E7DFCE",
+        border: "rgba(56,44,28,0.11)",
+        text: "#2C251E",
+        muted: "#736555",
+        primary: "#8E612F",
+        primaryFg: "#FAF7F0",
+        userBubble: "#8E612F",
+        userBubbleText: "#FAF7F0",
+        userSoftBg: "rgba(142,97,47,0.11)",
+        userSoftBorder: "rgba(142,97,47,0.34)"
+      },
+      dark: {
+        bg: "#181410",
+        surface: "#221D17",
+        surface2: "#2E271F",
+        border: "rgba(242,232,216,0.09)",
+        text: "#EFE8DC",
+        muted: "#A89A86",
+        primary: "#C99B60",
+        primaryFg: "#1C1610",
+        userBubble: "#785227",
+        userBubbleText: "#FAF5EC",
+        userSoftBg: "rgba(201,155,96,0.15)",
+        userSoftBorder: "rgba(201,155,96,0.38)"
+      }
+    }
+  ];
+
+  const ICONS = {
+    menu: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="15" y2="17"/></svg>',
+    plus: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    more: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18.5" r="1.6"/></svg>',
+    send: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>',
+    tabChat: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L4 21l1.4-4.2A8.5 8.5 0 1 1 21 12z"/></svg>',
+    tabOverview: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+    tabOps: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+    tabFiles: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4.2l2 2h6.8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
+    tabMore: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg>'
+  };
+
+  const TABS = [
+    { id: "chat", label: "对话", icon: ICONS.tabChat },
+    { id: "overview", label: "总览", icon: ICONS.tabOverview },
+    { id: "ops", label: "运维", icon: ICONS.tabOps },
+    { id: "files", label: "文件", icon: ICONS.tabFiles },
+    { id: "more", label: "更多", icon: ICONS.tabMore }
+  ];
+
+  let state = {
+    themeId: "A",
+    viewMode: "dual",
+    bubbleStyle: "solid",
+    activeTab: "chat",
+    extraMessages: []
+  };
+
+  /* WCAG 2.1 对比度计算 */
+  function hexToRgb(hex) {
+    const clean = hex.replace("#", "").trim();
+    const n = parseInt(clean, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function relLuminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map(function (v) {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  function contrastRatio(hex1, hex2) {
+    const l1 = relLuminance(hex1);
+    const l2 = relLuminance(hex2);
+    const hi = Math.max(l1, l2);
+    const lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* 渲染单部手机内部 DOM */
+  function buildPhoneMarkup(modeKey) {
+    const extraHtml = state.extraMessages.map(function (text) {
+      return '<div class="msg-row user"><div class="user-bubble">' + escapeHtml(text) + '</div></div>';
+    }).join("");
+
+    const tabsHtml = TABS.map(function (t) {
+      const cls = t.id === state.activeTab ? "tab-item active" : "tab-item";
+      return (
+        '<button type="button" class="' + cls + '" data-tab="' + t.id + '">' +
+          t.icon +
+          '<span class="tab-label">' + t.label + '</span>' +
+        '</button>'
+      );
+    }).join("");
+
+    return (
+      '<div class="phone-statusbar">' +
+        '<span>14:28</span>' +
+        '<span class="status-icons"><span>5G</span><span>92%</span></span>' +
+      '</div>' +
+      '<div class="phone-topbar">' +
+        '<div class="topbar-left">' +
+          '<button type="button" class="icon-btn" title="会话列表" aria-label="菜单">' + ICONS.menu + '</button>' +
+        '</div>' +
+        '<div class="topbar-center">' +
+          '<div class="topbar-title">GA手机版</div>' +
+          '<div class="topbar-sub"><span class="conn-dot"></span><span>本机 · 已连接</span></div>' +
+        '</div>' +
+        '<div class="topbar-right">' +
+          '<button type="button" class="icon-btn" title="新建会话" aria-label="新建">' + ICONS.plus + '</button>' +
+          '<button type="button" class="icon-btn" title="更多操作" aria-label="更多">' + ICONS.more + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="chat-scroll" data-scroll="' + modeKey + '">' +
+        '<div class="chat-time">今天 14:28</div>' +
+        '<div class="msg-row user">' +
+          '<div class="user-bubble">帮我检查一下当前流式接口延迟，并确认远程连接是否稳定。</div>' +
+        '</div>' +
+        '<div class="msg-row assistant">' +
+          '<div class="assistant-bubble">' +
+            '<h3>流式通道与连接状态</h3>' +
+            '<p>已通过 <code class="inline-code">GET /api/chat/stream</code> 完成连通性探针，目前整体表现平稳：</p>' +
+            '<ul>' +
+              '<li>首字节响应稳定在 <strong>128ms</strong>，无丢包重连。</li>' +
+              '<li>上游配置已随热重载生效，口令鉴权门正常拦截未授权请求。</li>' +
+            '</ul>' +
+            '<div class="code-block"><span class="code-accent">GET</span> /api/chat/stream HTTP/1.1\n<span class="code-dim">status:</span> 200 OK · <span class="code-dim">ttfb:</span> 128ms\n<span class="code-dim">upstream:</span> 127.0.0.1:51775 (alive)</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="status-strip">' +
+          '<span class="status-strip-dot"></span>' +
+          '<span>已完成流式同步 · 128ms</span>' +
+        '</div>' +
+        extraHtml +
+      '</div>' +
+      '<div class="composer-wrap">' +
+        '<div class="composer-capsule">' +
+          '<textarea class="composer-input" rows="1" placeholder="发消息给 GA..." aria-label="输入消息"></textarea>' +
+          '<button type="button" class="send-btn" title="发送预览消息" aria-label="发送">' + ICONS.send + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<nav class="tabbar" aria-label="底部导航">' + tabsHtml + '</nav>'
+    );
+  }
+
+  function applyThemeVars(el, palette) {
+    el.style.setProperty("--p-bg", palette.bg);
+    el.style.setProperty("--p-surface", palette.surface);
+    el.style.setProperty("--p-surface2", palette.surface2);
+    el.style.setProperty("--p-border", palette.border);
+    el.style.setProperty("--p-text", palette.text);
+    el.style.setProperty("--p-muted", palette.muted);
+    el.style.setProperty("--p-primary", palette.primary);
+    el.style.setProperty("--p-primary-fg", palette.primaryFg);
+    el.style.setProperty("--p-user-bubble", palette.userBubble);
+    el.style.setProperty("--p-user-bubble-text", palette.userBubbleText);
+    el.style.setProperty("--p-user-soft-bg", palette.userSoftBg);
+    el.style.setProperty("--p-user-soft-border", palette.userSoftBorder);
+    el.setAttribute("data-bubble-style", state.bubbleStyle);
+  }
+
+  function renderThemeButtons() {
+    const wrap = document.getElementById("themeButtons");
+    wrap.innerHTML = THEMES.map(function (t) {
+      const active = t.id === state.themeId ? " active" : "";
+      return (
+        '<button type="button" class="theme-btn' + active + '" data-theme="' + t.id + '" style="--btn-accent:' + t.light.primary + '">' +
+          '<div class="theme-btn-top">' +
+            '<span class="theme-code">方案 ' + t.id + '</span>' +
+            '<span class="theme-dots">' +
+              '<span class="dot" style="background:' + t.light.bg + '" title="浅色底"></span>' +
+              '<span class="dot" style="background:' + t.light.primary + '" title="主色"></span>' +
+              '<span class="dot" style="background:' + t.dark.bg + '" title="暗色底"></span>' +
+            '</span>' +
+          '</div>' +
+          '<div class="theme-sub">' + t.shortTag + '</div>' +
+        '</button>'
+      );
+    }).join("");
+  }
+
+  function renderPaletteCard(theme) {
+    const grid = document.getElementById("paletteGrid");
+    document.getElementById("paletteTitle").textContent = theme.name + " · 色板与 WCAG 2.1 对比度实算";
+    document.getElementById("tuningNote").innerHTML = "<strong>对比度说明：</strong>" + escapeHtml(theme.note);
+
+    const modes = [
+      { key: "light", title: "浅色模式（Light）", badge: "暖纸底色", p: theme.light },
+      { key: "dark", title: "暗色模式（Dark）", badge: "暖炭底色", p: theme.dark }
+    ];
+
+    grid.innerHTML = modes.map(function (m) {
+      const p = m.p;
+      const swatches = [
+        { label: "bg 页面底色", val: p.bg },
+        { label: "surface 卡片/气泡", val: p.surface },
+        { label: "surface2 代码/次级", val: p.surface2 },
+        { label: "border 细分隔线", val: p.border },
+        { label: "text 正文主色", val: p.text },
+        { label: "muted 辅助文字", val: p.muted },
+        { label: "primary 品牌主色", val: p.primary },
+        { label: "userBubble 用户气泡", val: p.userBubble }
+      ];
+
+      const pairs = [
+        { label: "正文 text / 页面 bg", fg: p.text, bg: p.bg },
+        { label: "辅助 muted / 页面 bg", fg: p.muted, bg: p.bg },
+        { label: "正文 text / 卡片 surface", fg: p.text, bg: p.surface },
+        { label: "气泡字 / 用户气泡 userBubble", fg: p.userBubbleText, bg: p.userBubble },
+        { label: "主色 primary / 页面 bg", fg: p.primary, bg: p.bg }
+      ];
+
+      const swatchHtml = swatches.map(function (s) {
+        return (
+          '<button type="button" class="swatch-item" data-copy="' + escapeHtml(s.val) + '" title="点击复制 ' + escapeHtml(s.val) + '">' +
+            '<span class="swatch-chip" style="background:' + s.val + '"></span>' +
+            '<span class="swatch-meta">' +
+              '<div class="swatch-name">' + s.label + '</div>' +
+              '<div class="swatch-hex">' + s.val + '</div>' +
+            '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      const wcagHtml = pairs.map(function (pair) {
+        const ratio = contrastRatio(pair.fg, pair.bg);
+        const ratioStr = ratio.toFixed(2) + ":1";
+        let badgeCls = "fail";
+        let badgeText = "未达标";
+        if (ratio >= 7.0) {
+          badgeCls = "aaa";
+          badgeText = "AAA";
+        } else if (ratio >= 4.5) {
+          badgeCls = "aa";
+          badgeText = "AA";
+        }
+        return (
+          '<div class="wcag-row">' +
+            '<span class="wcag-pair">' +
+              '<span class="wcag-sample" style="color:' + pair.fg + ';background:' + pair.bg + '">Aa</span>' +
+              '<span class="wcag-pair-label">' + pair.label + '</span>' +
+            '</span>' +
+            '<span class="wcag-score">' +
+              '<span>' + ratioStr + '</span>' +
+              '<span class="wcag-badge ' + badgeCls + '">' + badgeText + '</span>' +
+            '</span>' +
+          '</div>'
+        );
+      }).join("");
+
+      return (
+        '<div class="mode-card">' +
+          '<div class="mode-card-title">' +
+            '<span>' + m.title + '</span>' +
+            '<span class="mode-badge">' + m.badge + '</span>' +
+          '</div>' +
+          '<div class="swatch-grid">' + swatchHtml + '</div>' +
+          '<div class="wcag-box">' +
+            '<div class="wcag-title">WCAG 2.1 实时对比度检验（要求 ≥ 4.5:1）</div>' +
+            '<div class="wcag-list">' + wcagHtml + '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  function renderAll() {
+    const theme = THEMES.find(function (t) { return t.id === state.themeId; }) || THEMES[0];
+    renderThemeButtons();
+
+    document.getElementById("themeBanner").innerHTML =
+      '<div><span class="theme-banner-title">' + theme.name + '</span><span class="theme-banner-en">' + theme.en + '</span></div>' +
+      '<div class="theme-banner-note">' + theme.desc + '</div>';
+
+    document.getElementById("lightBgPill").textContent = theme.light.bg;
+    document.getElementById("darkBgPill").textContent = theme.dark.bg;
+
+    const colLight = document.getElementById("colLight");
+    const colDark = document.getElementById("colDark");
+    colLight.classList.toggle("hidden", state.viewMode === "dark");
+    colDark.classList.toggle("hidden", state.viewMode === "light");
+
+    const phoneLight = document.getElementById("phoneLight");
+    const phoneDark = document.getElementById("phoneDark");
+    if (!phoneLight.dataset.initialized) {
+      phoneLight.innerHTML = buildPhoneMarkup("light");
+      phoneDark.innerHTML = buildPhoneMarkup("dark");
+      phoneLight.dataset.initialized = "1";
+      phoneDark.dataset.initialized = "1";
+      bindPhoneInteractions(phoneLight);
+      bindPhoneInteractions(phoneDark);
+    }
+
+    applyThemeVars(phoneLight, theme.light);
+    applyThemeVars(phoneDark, theme.dark);
+
+    document.querySelectorAll("#modeSegment .seg-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.mode === state.viewMode);
+    });
+    document.querySelectorAll("#bubbleSegment .seg-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.bubble === state.bubbleStyle);
+    });
+
+    renderPaletteCard(theme);
+  }
+
+  function appendPreviewMessage(rawText) {
+    const text = rawText.trim();
+    if (!text) return;
+    state.extraMessages.push(text);
+    if (state.extraMessages.length > 3) {
+      state.extraMessages.shift();
+    }
+    ["phoneLight", "phoneDark"].forEach(function (id) {
+      const screen = document.getElementById(id);
+      const scroll = screen.querySelector(".chat-scroll");
+      const row = document.createElement("div");
+      row.className = "msg-row user";
+      const bubble = document.createElement("div");
+      bubble.className = "user-bubble";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      scroll.appendChild(row);
+      scroll.scrollTop = scroll.scrollHeight;
+      const input = screen.querySelector(".composer-input");
+      if (input) input.value = "";
+    });
+  }
+
+  function syncActiveTab(tabId) {
+    state.activeTab = tabId;
+    document.querySelectorAll(".tab-item").forEach(function (btn) {
+      btn.classList.toggle("active", btn.dataset.tab === tabId);
+    });
+  }
+
+  function bindPhoneInteractions(screenEl) {
+    const input = screenEl.querySelector(".composer-input");
+    const sendBtn = screenEl.querySelector(".send-btn");
+
+    sendBtn.addEventListener("click", function () {
+      appendPreviewMessage(input.value);
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        appendPreviewMessage(input.value);
+      }
+    });
+
+    screenEl.querySelectorAll(".tab-item").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        syncActiveTab(btn.dataset.tab);
+      });
+    });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 1600);
+  }
+
+  document.getElementById("themeButtons").addEventListener("click", function (e) {
+    const btn = e.target.closest(".theme-btn");
+    if (!btn) return;
+    state.themeId = btn.dataset.theme;
+    renderAll();
+  });
+
+  document.getElementById("modeSegment").addEventListener("click", function (e) {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.viewMode = btn.dataset.mode;
+    renderAll();
+  });
+
+  document.getElementById("bubbleSegment").addEventListener("click", function (e) {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.bubbleStyle = btn.dataset.bubble;
+    renderAll();
+  });
+
+  document.getElementById("paletteGrid").addEventListener("click", function (e) {
+    const btn = e.target.closest(".swatch-item");
+    if (!btn) return;
+    const val = btn.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function () {
+        showToast("已复制色值：" + val);
+      }, function () {
+        showToast("色值：" + val);
+      });
+    } else {
+      showToast("色值：" + val);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+    const key = e.key.toLowerCase();
+    if (key === "1") { state.themeId = "A"; renderAll(); }
+    else if (key === "2") { state.themeId = "B"; renderAll(); }
+    else if (key === "3") { state.themeId = "C"; renderAll(); }
+    else if (key === "4") { state.themeId = "D"; renderAll(); }
+    else if (key === "b") { state.viewMode = "dual"; renderAll(); }
+    else if (key === "l") { state.viewMode = "light"; renderAll(); }
+    else if (key === "d") { state.viewMode = "dark"; renderAll(); }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

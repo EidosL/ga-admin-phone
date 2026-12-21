@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-palette="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#171513">
+  <meta name="description" content="GenericAgent 移动端管理 PWA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>GA Admin</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles/app.css">
+  <script src="/src/theme-boot.js"></script>
+  <script type="module" src="/src/core/theme.js"></script>
+</head>
+<body>
+  <!-- 顶部固定栏：左槽(返回/菜单) + 标题区 + 右槽(主题切换等)，由 app.js / 页面 setHeader 填充 -->
+  <header id="app-header">
+    <div class="header-slot" id="header-left"></div>
+    <div class="header-titles">
+      <div class="header-title" id="header-title">GA Admin</div>
+      <div class="header-subtitle" id="header-subtitle"></div>
+    </div>
+    <div class="header-slot header-slot-right" id="header-right"></div>
+  </header>
+
+  <!-- 离线横幅：navigator.onLine / online|offline 事件驱动 -->
+  <div id="offline-banner" role="status">
+    <span class="offline-banner-dot"></span>
+    <span>当前离线，显示为缓存内容</span>
+  </div>
+
+  <!-- 主内容区：路由页面挂载点 -->
+  <main id="app-main"></main>
+
+  <!-- 底部 5-Tab 导航：Chat / Overview / Ops / Files / More -->
+  <nav id="bottom-nav" aria-label="主导航">
+    <button type="button" class="nav-item" data-route="/chat">
+      <span class="nav-ic" data-icon="chat"></span><span>对话</span>
+    </button>
+    <button type="button" class="nav-item" data-route="/overview">
+      <span class="nav-ic" data-icon="overview"></span><span>总览</span>
+    </button>
+    <button type="button" class="nav-item" data-route="/ops">
+      <span class="nav-ic" data-icon="ops"></span><span>运维</span>
+    </button>
+    <button type="button" class="nav-item" data-route="/files">
+      <span class="nav-ic" data-icon="files"></span><span>文件</span>
+    </button>
+    <button type="button" class="nav-item" data-route="/more">
+      <span class="nav-ic" data-icon="more"></span><span>更多</span>
+    </button>
+  </nav>
+
+  <!-- Sheet / Modal 挂载点 -->
+  <div id="sheet-root"></div>
+  <!-- Toast 挂载点 -->
+  <div id="toast-root" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center">GA Admin Mobile 需要启用 JavaScript。</div>
+  </noscript>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
